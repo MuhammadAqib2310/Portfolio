@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState, useEffect, useCallback, Suspense } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Environment, Stars, Preload } from "@react-three/drei";
+import { Stars, Preload } from "@react-three/drei";
 import { motion, AnimatePresence } from "framer-motion";
 import * as THREE from "three";
 import CommandCenter from "./CommandCenter";
@@ -127,6 +127,11 @@ function SceneContent({
     <>
       <CameraController scene={scene} targetProject={targetProject} mousePos={mousePos} />
 
+      {/* Always-on base lighting */}
+      <ambientLight intensity={0.4} color="#FF6B00" />
+      <ambientLight intensity={0.2} color="#00D4FF" />
+      <directionalLight position={[5, 10, 5]} intensity={0.5} color="#ffffff" />
+
       {scene === "command" && (
         <>
           <CommandCenter />
@@ -143,19 +148,18 @@ function SceneContent({
               onClick={() => onScreenClick(i)}
             />
           ))}
-          {/* Lighting for command center */}
-          <ambientLight intensity={0.15} />
-          <pointLight position={[0, 4, 0]}   color="#FF6B00" intensity={2.5} distance={12} decay={2} />
-          <pointLight position={[0, -1, 0]}  color="#FF8C00" intensity={1.2} distance={8}  decay={2} />
-          <pointLight position={[-8, 2, 0]}  color="#00D4FF" intensity={1.0} distance={10} decay={2} />
-          <pointLight position={[8, 2, 0]}   color="#00D4FF" intensity={1.0} distance={10} decay={2} />
-          <pointLight position={[0, 2, -8]}  color="#FF6B00" intensity={0.8} distance={8}  decay={2} />
+          <pointLight position={[0, 4, 0]}   color="#FF6B00" intensity={3}   distance={15} decay={2} />
+          <pointLight position={[0, -1, 0]}  color="#FF8C00" intensity={1.5} distance={10} decay={2} />
+          <pointLight position={[-8, 2, 0]}  color="#00D4FF" intensity={1.5} distance={12} decay={2} />
+          <pointLight position={[8, 2, 0]}   color="#00D4FF" intensity={1.5} distance={12} decay={2} />
+          <pointLight position={[0, 2, -8]}  color="#FF6B00" intensity={1.2} distance={10} decay={2} />
+          <pointLight position={[0, 2,  8]}  color="#FF8C00" intensity={1.0} distance={10} decay={2} />
           <spotLight
             position={[0, 8, 0]}
-            angle={0.5}
+            angle={0.6}
             penumbra={0.8}
-            intensity={2}
-            color="#FF6B00"
+            intensity={3}
+            color="#FF8C00"
             castShadow
           />
         </>
@@ -164,7 +168,6 @@ function SceneContent({
       {scene === "portal" && (
         <>
           <PortalScene />
-          <ambientLight intensity={0.1} />
         </>
       )}
 
@@ -500,6 +503,11 @@ export default function CinematicWorld() {
         camera={{ fov: 65, near: 0.1, far: 100, position: [0, 2, 11] }}
         style={{ width: "100%", height: "100%" }}
         dpr={[1, 1.5]}
+        onCreated={({ gl, scene }) => {
+          gl.setClearColor("#050508");
+          scene.background = new THREE.Color("#050508");
+          scene.fog = new THREE.FogExp2("#050508", 0.025);
+        }}
       >
         <Suspense fallback={null}>
           <SceneContent
@@ -508,7 +516,6 @@ export default function CinematicWorld() {
             mousePos={mousePos}
             targetProject={focusedScreen}
           />
-          <Environment preset="night" />
           <Preload all />
         </Suspense>
       </Canvas>
