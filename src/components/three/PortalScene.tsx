@@ -1,7 +1,6 @@
 "use client";
 import { useRef, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Text } from "@react-three/drei";
 import * as THREE from "three";
 
 export default function PortalScene() {
@@ -195,24 +194,15 @@ export default function PortalScene() {
       <pointLight color="#00D4FF" intensity={2} distance={6} decay={2} position={[0, 0, -1]} />
       <pointLight color="#9B30FF" intensity={2} distance={5} decay={2} position={[2, 2, 0]} />
 
-      {/* Scene title */}
-      <Text
-        position={[0, 4.2, 0]}
-        fontSize={0.28}
-        color="#F0F0F5"
-        anchorX="center"
-        fontWeight="bold"
-      >
-        ENTER THE DIGITAL REALM
-      </Text>
-      <Text
-        position={[0, 3.75, 0]}
-        fontSize={0.14}
-        color="#FF6B00"
-        anchorX="center"
-      >
-        AI · AUTOMATION · FULL STACK · INNOVATION
-      </Text>
+      {/* Title bar */}
+      <mesh position={[0, 4.2, 0]}>
+        <planeGeometry args={[3.5, 0.08]} />
+        <meshBasicMaterial color="#F0F0F5" transparent opacity={0.3} />
+      </mesh>
+      <mesh position={[0, 3.75, 0]}>
+        <planeGeometry args={[2.5, 0.05]} />
+        <meshBasicMaterial color="#FF6B00" transparent opacity={0.5} />
+      </mesh>
 
       {/* Floor glow */}
       <mesh position={[0, -3.5, 0]} rotation={[-Math.PI / 2, 0, 0]}>

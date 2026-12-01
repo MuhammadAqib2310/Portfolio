@@ -1,7 +1,6 @@
 "use client";
 import { useRef, useState, useEffect, useCallback, Suspense } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Stars, Preload } from "@react-three/drei";
 import { motion, AnimatePresence } from "framer-motion";
 import * as THREE from "three";
 import CommandCenter from "./CommandCenter";
@@ -111,6 +110,26 @@ function AmbientParticles() {
   );
 }
 
+/* ── Simple Stars ── */
+function SimpleStars() {
+  const ref = useRef<THREE.Points>(null);
+  const positions = new Float32Array(2000 * 3);
+  for (let i = 0; i < 2000; i++) {
+    positions[i * 3]     = (Math.random() - 0.5) * 80;
+    positions[i * 3 + 1] = (Math.random() - 0.5) * 80;
+    positions[i * 3 + 2] = (Math.random() - 0.5) * 80;
+  }
+  useFrame((s) => { if (ref.current) ref.current.rotation.y = s.clock.elapsedTime * 0.01; });
+  return (
+    <points ref={ref}>
+      <bufferGeometry>
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
+      </bufferGeometry>
+      <pointsMaterial size={0.06} color="#ffffff" transparent opacity={0.6} sizeAttenuation />
+    </points>
+  );
+}
+
 /* ── Scene switcher ── */
 function SceneContent({
   scene,
@@ -172,7 +191,7 @@ function SceneContent({
       )}
 
       <AmbientParticles />
-      <Stars radius={40} depth={30} count={1500} factor={3} saturation={0} fade speed={0.5} />
+      <SimpleStars />
     </>
   );
 }
@@ -516,7 +535,6 @@ export default function CinematicWorld() {
             mousePos={mousePos}
             targetProject={focusedScreen}
           />
-          <Preload all />
         </Suspense>
       </Canvas>
 

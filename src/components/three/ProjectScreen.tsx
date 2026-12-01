@@ -1,7 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Text, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
 
 interface ProjectScreenProps {
@@ -18,23 +17,17 @@ interface ProjectScreenProps {
 export default function ProjectScreen({
   position, rotation, title, category, tech, color, index, onClick
 }: ProjectScreenProps) {
-  const groupRef = useRef<THREE.Group>(null);
+  const groupRef  = useRef<THREE.Group>(null);
   const [hovered, setHovered] = useState(false);
-  const glowRef = useRef<THREE.MeshBasicMaterial>(null);
+
+  const accent = color === "orange" ? "#FF6B00" : "#00D4FF";
+  const accentDark = color === "orange" ? new THREE.Color("#FF6B00") : new THREE.Color("#00D4FF");
 
   useFrame((state) => {
     if (!groupRef.current) return;
     const t = state.clock.elapsedTime;
-    groupRef.current.position.y = position[1] + Math.sin(t * 0.5 + index) * 0.05;
-    if (glowRef.current) {
-      glowRef.current.opacity = hovered
-        ? 0.35 + Math.sin(t * 3) * 0.1
-        : 0.15 + Math.sin(t * 1.5 + index) * 0.05;
-    }
+    groupRef.current.position.y = position[1] + Math.sin(t * 0.5 + index) * 0.06;
   });
-
-  const accentColor = color === "orange" ? "#FF6B00" : "#00D4FF";
-  const glowColor   = color === "orange" ? "#FF8C00" : "#0EA5E9";
 
   return (
     <group
@@ -45,109 +38,87 @@ export default function ProjectScreen({
       onPointerEnter={() => { setHovered(true); document.body.style.cursor = "pointer"; }}
       onPointerLeave={() => { setHovered(false); document.body.style.cursor = "none"; }}
     >
-      {/* Screen glow backing */}
-      <mesh position={[0, 0, -0.02]}>
-        <planeGeometry args={[2.6, 1.7]} />
-        <meshBasicMaterial ref={glowRef} color={accentColor} transparent opacity={0.15} />
-      </mesh>
-
-      {/* Screen frame */}
-      <RoundedBox args={[2.5, 1.6, 0.06]} radius={0.06} smoothness={4}>
+      {/* Screen body */}
+      <mesh>
+        <boxGeometry args={[2.5, 1.6, 0.07]} />
         <meshStandardMaterial
-          color="#0A0A14"
-          emissive={accentColor}
-          emissiveIntensity={hovered ? 0.08 : 0.03}
+          color="#07071A"
+          emissive={accentDark}
+          emissiveIntensity={hovered ? 0.12 : 0.04}
           metalness={0.8}
-          roughness={0.2}
+          roughness={0.3}
         />
-      </RoundedBox>
-
-      {/* Top bar */}
-      <mesh position={[0, 0.65, 0.04]}>
-        <planeGeometry args={[2.4, 0.07]} />
-        <meshBasicMaterial color={accentColor} transparent opacity={0.9} />
       </mesh>
 
-      {/* Category label */}
-      <Text
-        position={[-0.9, 0.5, 0.05]}
-        fontSize={0.09}
-        color={accentColor}
-        anchorX="left"
-        font="/fonts/inter-bold.woff"
-        maxWidth={2}
-      >
-        {category.toUpperCase()}
-      </Text>
+      {/* Screen border glow */}
+      <mesh position={[0, 0, 0.001]}>
+        <boxGeometry args={[2.56, 1.66, 0.01]} />
+        <meshBasicMaterial
+          color={accent}
+          transparent
+          opacity={hovered ? 0.5 : 0.2}
+          wireframe
+        />
+      </mesh>
 
-      {/* Project number */}
-      <Text
-        position={[0.95, 0.5, 0.05]}
-        fontSize={0.08}
-        color="#505068"
-        anchorX="right"
-        maxWidth={1}
-      >
-        {String(index + 1).padStart(2, "0")}
-      </Text>
+      {/* Top accent bar */}
+      <mesh position={[0, 0.72, 0.045]}>
+        <boxGeometry args={[2.5, 0.06, 0.01]} />
+        <meshBasicMaterial color={accent} transparent opacity={0.9} />
+      </mesh>
 
-      {/* Title */}
-      <Text
-        position={[-0.9, 0.3, 0.05]}
-        fontSize={0.14}
-        color="#F0F0F5"
-        anchorX="left"
-        fontWeight="bold"
-        maxWidth={2}
-      >
-        {title}
-      </Text>
+      {/* Bottom accent bar */}
+      <mesh position={[0, -0.72, 0.045]}>
+        <boxGeometry args={[2.5, 0.03, 0.01]} />
+        <meshBasicMaterial color={accent} transparent opacity={0.5} />
+      </mesh>
 
-      {/* Tech tags */}
-      {tech.slice(0, 3).map((t, i) => (
-        <group key={t} position={[-0.9 + i * 0.72, -0.1, 0.05]}>
-          <mesh>
-            <planeGeometry args={[0.65, 0.18]} />
-            <meshBasicMaterial color={accentColor} transparent opacity={0.12} />
-          </mesh>
-          <Text
-            position={[0, 0, 0.01]}
-            fontSize={0.07}
-            color={accentColor}
-            anchorX="center"
-            maxWidth={0.65}
-          >
-            {t}
-          </Text>
-        </group>
+      {/* Category color block */}
+      <mesh position={[-0.85, 0.5, 0.045]}>
+        <boxGeometry args={[0.5, 0.12, 0.01]} />
+        <meshBasicMaterial color={accent} transparent opacity={0.3} />
+      </mesh>
+
+      {/* Title color block */}
+      <mesh position={[0, 0.2, 0.045]}>
+        <boxGeometry args={[2.0, 0.08, 0.01]} />
+        <meshBasicMaterial color="#F0F0F5" transparent opacity={0.12} />
+      </mesh>
+
+      {/* Tech tag blocks */}
+      {tech.slice(0, 3).map((_, i) => (
+        <mesh key={i} position={[-0.75 + i * 0.65, -0.15, 0.045]}>
+          <boxGeometry args={[0.58, 0.14, 0.01]} />
+          <meshBasicMaterial color={accent} transparent opacity={0.15} />
+        </mesh>
       ))}
 
-      {/* Bottom status */}
-      <Text
-        position={[-0.9, -0.55, 0.05]}
-        fontSize={0.075}
-        color="#505068"
-        anchorX="left"
-        maxWidth={2}
-      >
-        {"► CLICK TO EXPLORE"}
-      </Text>
+      {/* Index number block */}
+      <mesh position={[1.0, 0.56, 0.045]}>
+        <boxGeometry args={[0.26, 0.18, 0.01]} />
+        <meshBasicMaterial color={accent} transparent opacity={0.2} />
+      </mesh>
 
-      {/* Hover indicator dot */}
+      {/* Corner accents */}
+      {([ [-1.18, 0.74], [1.18, 0.74], [-1.18, -0.74], [1.18, -0.74] ] as [number,number][]).map(([x, y], ci) => (
+        <mesh key={ci} position={[x, y, 0.045]}>
+          <boxGeometry args={[0.1, 0.1, 0.01]} />
+          <meshBasicMaterial color={accent} transparent opacity={0.9} />
+        </mesh>
+      ))}
+
+      {/* Hover glow plane */}
       {hovered && (
-        <mesh position={[0.9, -0.55, 0.05]}>
-          <circleGeometry args={[0.05, 16]} />
-          <meshBasicMaterial color={accentColor} />
+        <mesh position={[0, 0, -0.04]}>
+          <planeGeometry args={[2.8, 1.9]} />
+          <meshBasicMaterial color={accent} transparent opacity={0.08} />
         </mesh>
       )}
 
-      {/* Corner accents */}
-      {[[-1.15, 0.72], [1.15, 0.72], [-1.15, -0.72], [1.15, -0.72]].map(([x, y], ci) => (
-        <mesh key={ci} position={[x, y, 0.04]}>
-          <planeGeometry args={[0.08, 0.08]} />
-          <meshBasicMaterial color={glowColor} transparent opacity={0.8} />
-        </mesh>
-      ))}
+      {/* Point light when hovered */}
+      {hovered && (
+        <pointLight color={accent} intensity={1.5} distance={3} decay={2} position={[0, 0, 0.5]} />
+      )}
     </group>
   );
 }

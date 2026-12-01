@@ -1,7 +1,6 @@
 "use client";
 import { useRef, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Text } from "@react-three/drei";
 import * as THREE from "three";
 
 export default function CommandCenter() {
@@ -186,16 +185,11 @@ export default function CommandCenter() {
         <meshBasicMaterial color="#FF6B00" transparent opacity={0.6} />
       </mesh>
 
-      {/* ── Floor indicator text ── */}
-      <Text
-        position={[0, -1.9, 2.8]}
-        rotation={[-Math.PI / 2, 0, 0]}
-        fontSize={0.12}
-        color="#FF6B00"
-        anchorX="center"
-      >
-        {"◄ COMMAND CENTER ►"}
-      </Text>
+      {/* Floor indicator strip */}
+      <mesh position={[0, -1.9, 2.8]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[1.8, 0.04]} />
+        <meshBasicMaterial color="#FF6B00" transparent opacity={0.4} />
+      </mesh>
 
       {/* ── Ambient environment light strips on floor ── */}
       {[0, 72, 144, 216, 288].map((deg, i) => {
