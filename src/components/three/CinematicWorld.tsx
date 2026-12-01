@@ -7,6 +7,7 @@ import CommandCenter from "./CommandCenter";
 import Character from "./Character";
 import ProjectScreen from "./ProjectScreen";
 import PortalScene from "./PortalScene";
+import OnboardingOverlay from "./OnboardingOverlay";
 
 /* ── Project data ── */
 const PROJECTS = [
@@ -416,21 +417,22 @@ function HUDOverlay({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             style={{
-              position: "fixed", bottom: "2rem", left: "50%", transform: "translateX(-50%)",
+              position: "fixed", bottom: "2rem", left: "50%",
+              transform: "translateX(-50%)",
               zIndex: 30, textAlign: "center", pointerEvents: "none",
             }}
           >
-            <div style={{ fontSize: "0.6rem", color: "#505068", letterSpacing: "0.2em", fontWeight: 700, marginBottom: "0.4rem" }}>
-              SCROLL TO EXPLORE · CLICK SCREENS FOR PROJECTS
+            <div style={{
+              padding: "0.4rem 1.2rem", borderRadius: "999px",
+              background: "rgba(5,5,8,0.8)",
+              border: "1px solid rgba(255,107,0,0.3)",
+              backdropFilter: "blur(8px)",
+              fontSize: "0.65rem", color: "#FF6B00",
+              fontWeight: 700, letterSpacing: "0.15em",
+              marginBottom: "0.5rem",
+            }}>
+              ↓ SCROLL TO ENTER PORTAL
             </div>
-            <motion.div
-              animate={{ y: [0, 8, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity }}
-              style={{
-                width: 1, height: 32, background: "linear-gradient(to bottom,#FF6B00,transparent)",
-                margin: "0 auto",
-              }}
-            />
           </motion.div>
         )}
       </AnimatePresence>
@@ -467,6 +469,7 @@ export default function CinematicWorld() {
   const [activeProject, setActiveProject] = useState<number | null>(null);
   const [focusedScreen, setFocusedScreen] = useState<number | null>(null);
   const [showHint,      setShowHint]      = useState(true);
+  const [onboarding,    setOnboarding]    = useState(true);
 
   /* Mouse tracking */
   const handleMouseMove = useCallback((e: React.MouseEvent) => {
@@ -552,6 +555,46 @@ export default function CinematicWorld() {
           />
         )}
       </AnimatePresence>
+
+      {/* Onboarding */}
+      <AnimatePresence>
+        {onboarding && (
+          <OnboardingOverlay onDone={() => setOnboarding(false)} />
+        )}
+      </AnimatePresence>
+
+      {/* Persistent control hints bottom-left */}
+      {!onboarding && !activeProject && (
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5 }}
+          style={{
+            position: "fixed", bottom: "1.5rem", left: "1.5rem",
+            zIndex: 30, display: "flex", flexDirection: "column", gap: "0.4rem",
+            pointerEvents: "none",
+          }}
+        >
+          {[
+            { icon: "🖱️", label: "Move mouse — pan camera" },
+            { icon: "📺", label: "Click screens — view projects" },
+            { icon: "⬇️", label: "Scroll — switch scenes" },
+          ].map((h, i) => (
+            <div key={i} style={{
+              display: "flex", alignItems: "center", gap: "0.5rem",
+              padding: "0.3rem 0.75rem", borderRadius: "999px",
+              background: "rgba(5,5,8,0.7)",
+              border: "1px solid rgba(255,255,255,0.06)",
+              backdropFilter: "blur(8px)",
+              fontSize: "0.65rem", color: "#505068", fontWeight: 600,
+              letterSpacing: "0.05em",
+            }}>
+              <span>{h.icon}</span>
+              <span>{h.label}</span>
+            </div>
+          ))}
+        </motion.div>
+      )}
     </div>
   );
 }
