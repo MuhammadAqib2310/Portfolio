@@ -74,6 +74,7 @@ export default function Services() {
                 transition={{ duration: 0.55, delay: i * 0.09 }}
                 onMouseEnter={() => setHovered(i)}
                 onMouseLeave={() => setHovered(null)}
+                onClick={() => window.open(`https://wa.me/923375013984?text=${encodeURIComponent(`Hi Aqib! I'm interested in your ${s.title} service.`)}`, "_blank")}
                 style={{
                   position: "relative", overflow: "hidden",
                   borderRadius: "1.5rem", padding: "1.75rem",
@@ -82,7 +83,7 @@ export default function Services() {
                   boxShadow: isHov ? `0 20px 60px rgba(0,0,0,0.5), 0 0 60px ${acc.color}10` : "0 4px 24px rgba(0,0,0,0.3)",
                   transform: isHov ? "translateY(-6px)" : "translateY(0)",
                   transition: "all 0.4s cubic-bezier(0.22,1,0.36,1)",
-                  cursor: "default",
+                  cursor: "pointer",
                   backdropFilter: "blur(16px)",
                 }}
               >
@@ -137,7 +138,7 @@ export default function Services() {
                   color: isHov ? acc.color : "#505068",
                   transition: "color 0.25s",
                 }}>
-                  Learn more
+                  Discuss this service
                   <svg width="13" height="13" viewBox="0 0 14 14" fill="none"
                     style={{ transform: isHov ? "translateX(3px)" : "translateX(0)", transition: "transform 0.25s" }}>
                     <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
