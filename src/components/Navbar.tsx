@@ -39,10 +39,14 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Scroll progress bar — Gold */}
+      {/* Scroll progress bar — Orange to Blue */}
       <motion.div
         className="fixed top-0 left-0 h-[2px] z-[1001] origin-left w-full"
-        style={{ background: "linear-gradient(90deg, #C9A227 0%, #1E3A5F 100%)", scaleX }}
+        style={{
+          background: "linear-gradient(90deg, #FF6B00 0%, #FF8C00 50%, #00D4FF 100%)",
+          scaleX,
+          boxShadow: "0 0 8px rgba(255,107,0,0.6)",
+        }}
       />
 
       <motion.nav
@@ -56,32 +60,49 @@ export default function Navbar() {
           className="flex items-center justify-between rounded-2xl transition-all duration-500"
           style={{
             padding: "0.875rem 1.75rem",
-            background: scrolled ? "rgba(250,250,247,0.97)" : "rgba(255,255,255,0.7)",
+            background: scrolled
+              ? "rgba(5,5,8,0.95)"
+              : "rgba(10,10,20,0.6)",
             backdropFilter: "blur(32px)",
             WebkitBackdropFilter: "blur(32px)",
-            border: scrolled ? "1px solid rgba(201,162,39,0.25)" : "1px solid rgba(30,58,95,0.1)",
+            border: scrolled
+              ? "1px solid rgba(255,107,0,0.2)"
+              : "1px solid rgba(255,255,255,0.06)",
             boxShadow: scrolled
-              ? "0 8px 48px rgba(30,58,95,0.1), inset 0 1px 0 rgba(255,255,255,0.8)"
-              : "0 4px 24px rgba(30,58,95,0.06)",
+              ? "0 8px 48px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,107,0,0.05), inset 0 1px 0 rgba(255,255,255,0.03)"
+              : "0 4px 24px rgba(0,0,0,0.3)",
           }}
         >
           {/* Logo */}
           <button onClick={() => scrollTo("hero")} className="flex items-center gap-3 select-none">
             <div
-              className="w-10 h-10 rounded-xl flex items-center justify-center font-black text-sm text-white flex-shrink-0"
+              className="w-10 h-10 rounded-xl flex items-center justify-center font-black text-sm text-black flex-shrink-0 relative overflow-hidden"
               style={{
-                background: "linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%)",
-                boxShadow: "0 4px 16px rgba(30,58,95,0.3)",
+                background: "linear-gradient(135deg, #FF6B00, #FF8C00)",
+                boxShadow: "0 4px 16px rgba(255,107,0,0.4)",
               }}
             >
-              MA
+              <div className="absolute inset-0" style={{
+                background: "linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.2) 50%, transparent 60%)",
+              }} />
+              <span style={{ position: "relative", zIndex: 1, fontSize: "0.85rem" }}>MA</span>
             </div>
             <div className="flex flex-col leading-none">
-              <span className="font-extrabold" style={{ fontSize: "1.2rem", fontFamily: "var(--font-space-grotesk), sans-serif", letterSpacing: "-0.03em", color: "#0F172A" }}>
-                M<span style={{ color: "#C9A227" }}>.</span>Aqib
+              <span className="font-extrabold" style={{
+                fontSize: "1.2rem",
+                fontFamily: "var(--font-space-grotesk), sans-serif",
+                letterSpacing: "-0.03em",
+                color: "#F0F0F5",
+              }}>
+                M<span style={{ color: "#FF6B00" }}>.</span>Aqib
               </span>
-              <span className="hidden sm:block" style={{ fontSize: "0.6rem", color: "#94A3B8", letterSpacing: "0.12em", fontWeight: 600 }}>
-                FULL STACK & AI ENGINEER
+              <span className="hidden sm:block" style={{
+                fontSize: "0.58rem",
+                color: "#505068",
+                letterSpacing: "0.12em",
+                fontWeight: 600,
+              }}>
+                AI ENGINEER · FULL STACK
               </span>
             </div>
           </button>
@@ -95,15 +116,23 @@ export default function Navbar() {
                   key={link}
                   onClick={() => scrollTo(link)}
                   className="relative rounded-xl font-semibold transition-all duration-200"
-                  style={{ padding: "0.5rem 1.1rem", fontSize: "0.875rem", color: isActive ? "#1E3A5F" : "#475569", letterSpacing: "0.01em" }}
-                  onMouseEnter={e => { if (!isActive) e.currentTarget.style.color = "#1E3A5F"; }}
-                  onMouseLeave={e => { e.currentTarget.style.color = isActive ? "#1E3A5F" : "#475569"; }}
+                  style={{
+                    padding: "0.5rem 1.1rem",
+                    fontSize: "0.875rem",
+                    color: isActive ? "#FF6B00" : "#A0A0B8",
+                    letterSpacing: "0.01em",
+                  }}
+                  onMouseEnter={e => { if (!isActive) (e.currentTarget as HTMLButtonElement).style.color = "#F0F0F5"; }}
+                  onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.color = isActive ? "#FF6B00" : "#A0A0B8"; }}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="nav-active"
                       className="absolute inset-0 rounded-xl"
-                      style={{ background: "rgba(201,162,39,0.1)", border: "1px solid rgba(201,162,39,0.3)" }}
+                      style={{
+                        background: "rgba(255,107,0,0.08)",
+                        border: "1px solid rgba(255,107,0,0.25)",
+                      }}
                       transition={{ type: "spring", bounce: 0.2, duration: 0.45 }}
                     />
                   )}
@@ -117,10 +146,14 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             <motion.button
               onClick={() => scrollTo("contact")}
-              whileHover={{ scale: 1.04, boxShadow: "0 0 32px rgba(201,162,39,0.4)" }}
+              whileHover={{ scale: 1.04, boxShadow: "0 0 32px rgba(255,107,0,0.5)" }}
               whileTap={{ scale: 0.97 }}
-              className="hidden md:flex items-center gap-2 font-bold text-white text-sm rounded-xl"
-              style={{ padding: "0.6rem 1.4rem", background: "linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%)", boxShadow: "0 4px 20px rgba(30,58,95,0.25)" }}
+              className="hidden md:flex items-center gap-2 font-bold text-black text-sm rounded-xl"
+              style={{
+                padding: "0.6rem 1.4rem",
+                background: "linear-gradient(135deg, #FF6B00, #FF8C00)",
+                boxShadow: "0 4px 20px rgba(255,107,0,0.35)",
+              }}
             >
               Hire Me
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
@@ -132,13 +165,20 @@ export default function Navbar() {
               aria-label="Menu"
               onClick={() => setOpen(v => !v)}
               className="md:hidden w-10 h-10 rounded-xl flex flex-col justify-center items-center gap-[5px] transition-all"
-              style={{ background: open ? "rgba(201,162,39,0.1)" : "rgba(30,58,95,0.05)", border: "1px solid rgba(30,58,95,0.1)" }}
+              style={{
+                background: open ? "rgba(255,107,0,0.1)" : "rgba(255,255,255,0.04)",
+                border: `1px solid ${open ? "rgba(255,107,0,0.3)" : "rgba(255,255,255,0.08)"}`,
+              }}
             >
               {[0, 1, 2].map(i => (
                 <span key={i} className="block w-5 h-[2px] rounded-full transition-all duration-300"
-                  style={{ background: "#1E3A5F",
-                    transform: open && i === 0 ? "rotate(45deg) translateY(7px)" : open && i === 2 ? "rotate(-45deg) translateY(-7px)" : "",
-                    opacity: open && i === 1 ? 0 : 1 }} />
+                  style={{
+                    background: open ? "#FF6B00" : "#A0A0B8",
+                    transform: open && i === 0 ? "rotate(45deg) translateY(7px)"
+                      : open && i === 2 ? "rotate(-45deg) translateY(-7px)" : "",
+                    opacity: open && i === 1 ? 0 : 1,
+                  }}
+                />
               ))}
             </button>
           </div>
@@ -153,7 +193,12 @@ export default function Navbar() {
               exit={{ opacity: 0, y: -10, scale: 0.97 }}
               transition={{ duration: 0.2 }}
               className="mt-2 rounded-2xl overflow-hidden"
-              style={{ background: "rgba(250,250,247,0.98)", border: "1px solid rgba(201,162,39,0.2)", backdropFilter: "blur(32px)", boxShadow: "0 16px 64px rgba(30,58,95,0.12)" }}
+              style={{
+                background: "rgba(8,8,16,0.98)",
+                border: "1px solid rgba(255,107,0,0.2)",
+                backdropFilter: "blur(32px)",
+                boxShadow: "0 16px 64px rgba(0,0,0,0.6)",
+              }}
             >
               {navLinks.map((link, i) => (
                 <motion.button
@@ -163,9 +208,20 @@ export default function Navbar() {
                   transition={{ delay: i * 0.05 }}
                   onClick={() => scrollTo(link)}
                   className="w-full text-left flex items-center justify-between transition-colors border-b"
-                  style={{ padding: "1rem 1.5rem", color: "#475569", fontSize: "0.9rem", fontWeight: 600, borderColor: "rgba(30,58,95,0.06)" }}
-                  onMouseEnter={e => { e.currentTarget.style.color = "#1E3A5F"; e.currentTarget.style.background = "rgba(201,162,39,0.05)"; }}
-                  onMouseLeave={e => { e.currentTarget.style.color = "#475569"; e.currentTarget.style.background = "transparent"; }}
+                  style={{
+                    padding: "1rem 1.5rem",
+                    color: "#A0A0B8",
+                    fontSize: "0.9rem", fontWeight: 600,
+                    borderColor: "rgba(255,255,255,0.04)",
+                  }}
+                  onMouseEnter={e => {
+                    e.currentTarget.style.color = "#FF6B00";
+                    e.currentTarget.style.background = "rgba(255,107,0,0.05)";
+                  }}
+                  onMouseLeave={e => {
+                    e.currentTarget.style.color = "#A0A0B8";
+                    e.currentTarget.style.background = "transparent";
+                  }}
                 >
                   {link}
                   <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{ opacity: 0.4 }}>
@@ -174,8 +230,11 @@ export default function Navbar() {
                 </motion.button>
               ))}
               <div style={{ padding: "0.875rem" }}>
-                <button onClick={() => scrollTo("contact")} className="w-full py-3 rounded-xl text-sm font-bold text-white"
-                  style={{ background: "linear-gradient(135deg, #1E3A5F, #2563EB)" }}>
+                <button
+                  onClick={() => scrollTo("contact")}
+                  className="w-full py-3 rounded-xl text-sm font-black text-black"
+                  style={{ background: "linear-gradient(135deg, #FF6B00, #FF8C00)" }}
+                >
                   Hire Me →
                 </button>
               </div>

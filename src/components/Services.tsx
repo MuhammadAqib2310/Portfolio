@@ -4,12 +4,12 @@ import { useRef, useState } from "react";
 import { services } from "@/lib/utils";
 
 const serviceAccents = [
-  { color: "#1E3A5F", bg: "#EEF2FF", tag: "AI & ML" },
-  { color: "#C9A227", bg: "#FFFBEB", tag: "Automation" },
-  { color: "#059669", bg: "#ECFDF5", tag: "Full Stack" },
-  { color: "#7C3AED", bg: "#F5F3FF", tag: "LLM" },
-  { color: "#0891B2", bg: "#ECFEFF", tag: "Voice AI" },
-  { color: "#DC2626", bg: "#FEF2F2", tag: "Data" },
+  { color: "#FF6B00", tag: "AI & ML" },
+  { color: "#00D4FF", tag: "Automation" },
+  { color: "#FF8C00", tag: "Full Stack" },
+  { color: "#00D4FF", tag: "LLM" },
+  { color: "#FF6B00", tag: "Voice AI" },
+  { color: "#00D4FF", tag: "Data" },
 ];
 
 export default function Services() {
@@ -22,25 +22,17 @@ export default function Services() {
       id="services"
       ref={ref}
       className="section-pad relative overflow-hidden"
-      style={{ background: "linear-gradient(180deg, #F4F3EE 0%, #FAFAF7 100%)" }}
+      style={{ background: "linear-gradient(180deg, #080810 0%, #050508 100%)" }}
     >
-      {/* BG glows */}
+      <div className="absolute inset-0 cinema-grid opacity-20 pointer-events-none" />
       <div className="absolute pointer-events-none rounded-full"
         style={{ width: 700, height: 700, bottom: "-20%", left: "-15%",
-          background: "radial-gradient(circle, rgba(30,58,95,0.06), transparent 65%)", filter: "blur(90px)" }} />
+          background: "radial-gradient(circle, rgba(0,212,255,0.08), transparent 65%)", filter: "blur(90px)" }} />
       <div className="absolute pointer-events-none rounded-full"
         style={{ width: 500, height: 500, top: "-10%", right: "-5%",
-          background: "radial-gradient(circle, rgba(201,162,39,0.07), transparent 65%)", filter: "blur(80px)" }} />
-
-      {/* Dot grid */}
-      <div className="absolute inset-0 pointer-events-none"
-        style={{ backgroundImage: "radial-gradient(rgba(30,58,95,0.05) 1px, transparent 1px)",
-          backgroundSize: "36px 36px",
-          maskImage: "radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 80%)",
-          WebkitMaskImage: "radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 80%)" }} />
+          background: "radial-gradient(circle, rgba(255,107,0,0.09), transparent 65%)", filter: "blur(80px)" }} />
 
       <div className="wrap">
-
         {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 28 }}
@@ -49,18 +41,22 @@ export default function Services() {
           className="text-center mb-16"
         >
           <div className="inline-flex items-center gap-2 mb-4"
-            style={{ padding: "0.35rem 1.1rem", borderRadius: "999px",
-              background: "rgba(201,162,39,0.1)", border: "1px solid rgba(201,162,39,0.25)",
+            style={{
+              padding: "0.35rem 1.1rem", borderRadius: "999px",
+              background: "rgba(255,107,0,0.08)", border: "1px solid rgba(255,107,0,0.25)",
               fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.18em",
-              textTransform: "uppercase", color: "#92740D" }}>
-            <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#C9A227",
+              textTransform: "uppercase", color: "#FF8C00",
+            }}>
+            <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#FF6B00",
               display: "inline-block", animation: "pulse-glow 2s ease-in-out infinite" }} />
             What I Do
           </div>
-          <h2 style={{ fontSize: "clamp(2.2rem, 5vw, 3.25rem)", color: "#0F172A", lineHeight: 1.15 }}>
-            AI-Powered <span className="g-text">Services</span>
+          <h2 style={{ fontSize: "clamp(2.2rem, 5vw, 3.25rem)", lineHeight: 1.15 }}>
+            <span style={{ color: "#F0F0F5" }}>AI-Powered </span>
+            <span className="g-text">Services</span>
           </h2>
-          <p className="mt-4 mx-auto" style={{ fontSize: "1rem", color: "#64748B", maxWidth: 500, lineHeight: 1.8 }}>
+          <p className="mt-4 mx-auto"
+            style={{ fontSize: "1rem", color: "#A0A0B8", maxWidth: 500, lineHeight: 1.8 }}>
             End-to-end solutions — from intelligent autonomous agents to production-grade SaaS platforms
           </p>
         </motion.div>
@@ -75,52 +71,45 @@ export default function Services() {
                 key={s.title}
                 initial={{ opacity: 0, y: 40 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.55, delay: i * 0.09, ease: "easeOut" }}
+                transition={{ duration: 0.55, delay: i * 0.09 }}
                 onMouseEnter={() => setHovered(i)}
                 onMouseLeave={() => setHovered(null)}
                 style={{
                   position: "relative", overflow: "hidden",
-                  borderRadius: "1.5rem",
-                  padding: "1.75rem",
-                  background: "#FFFFFF",
-                  border: isHov ? `1px solid ${acc.color}30` : "1px solid rgba(30,58,95,0.08)",
-                  boxShadow: isHov
-                    ? `0 16px 48px rgba(30,58,95,0.1), 0 4px 16px ${acc.color}15`
-                    : "0 2px 12px rgba(30,58,95,0.05)",
+                  borderRadius: "1.5rem", padding: "1.75rem",
+                  background: isHov ? "rgba(18,18,30,0.95)" : "rgba(15,15,26,0.8)",
+                  border: isHov ? `1px solid ${acc.color}35` : "1px solid rgba(255,255,255,0.06)",
+                  boxShadow: isHov ? `0 20px 60px rgba(0,0,0,0.5), 0 0 60px ${acc.color}10` : "0 4px 24px rgba(0,0,0,0.3)",
                   transform: isHov ? "translateY(-6px)" : "translateY(0)",
-                  transition: "all 0.35s cubic-bezier(0.22,1,0.36,1)",
+                  transition: "all 0.4s cubic-bezier(0.22,1,0.36,1)",
                   cursor: "default",
+                  backdropFilter: "blur(16px)",
                 }}
               >
-                {/* Top accent line */}
+                {/* Top glow line */}
                 <div style={{
-                  position: "absolute", top: 0, left: 0, right: 0, height: "3px",
-                  background: `linear-gradient(90deg, ${acc.color}, ${acc.color}44)`,
-                  opacity: isHov ? 1 : 0.5,
-                  transition: "opacity 0.35s",
+                  position: "absolute", top: 0, left: 0, right: 0, height: "2px",
+                  background: `linear-gradient(90deg, transparent 5%, ${acc.color} 50%, transparent 95%)`,
+                  opacity: isHov ? 1 : 0.4, transition: "opacity 0.4s",
                 }} />
 
-                {/* BG tint on hover */}
+                {/* BG tint */}
                 <div style={{
                   position: "absolute", inset: 0, borderRadius: "inherit",
-                  background: `radial-gradient(ellipse at top left, ${acc.color}06, transparent 65%)`,
-                  opacity: isHov ? 1 : 0,
-                  transition: "opacity 0.35s",
-                  pointerEvents: "none",
+                  background: `radial-gradient(ellipse at top left, ${acc.color}08, transparent 60%)`,
+                  opacity: isHov ? 1 : 0, transition: "opacity 0.4s", pointerEvents: "none",
                 }} />
 
                 {/* Icon */}
                 <div style={{
-                  position: "relative",
                   width: 52, height: 52, borderRadius: "1rem",
                   display: "flex", alignItems: "center", justifyContent: "center",
                   fontSize: "1.6rem", marginBottom: "1.25rem",
-                  background: acc.bg,
-                  border: `1px solid ${acc.color}20`,
-                  boxShadow: isHov ? `0 4px 16px ${acc.color}20` : "none",
-                  transition: "box-shadow 0.35s",
+                  background: `${acc.color}10`, border: `1px solid ${acc.color}22`,
+                  boxShadow: isHov ? `0 4px 20px ${acc.color}25` : "none",
                   transform: isHov ? "scale(1.08)" : "scale(1)",
-                  transitionProperty: "box-shadow, transform",
+                  transition: "all 0.35s cubic-bezier(0.22,1,0.36,1)",
+                  position: "relative",
                 }}>
                   {s.icon}
                 </div>
@@ -129,25 +118,23 @@ export default function Services() {
                 <div style={{
                   position: "absolute", top: "1.25rem", right: "1.25rem",
                   padding: "0.2rem 0.6rem", borderRadius: "999px",
-                  background: acc.bg, border: `1px solid ${acc.color}20`,
-                  fontSize: "0.6rem", fontWeight: 700, color: acc.color,
-                  letterSpacing: "0.08em",
+                  background: `${acc.color}10`, border: `1px solid ${acc.color}20`,
+                  fontSize: "0.6rem", fontWeight: 700, color: acc.color, letterSpacing: "0.08em",
                 }}>
                   {acc.tag}
                 </div>
 
-                <h3 style={{ fontSize: "1.05rem", fontWeight: 800, color: "#0F172A", marginBottom: "0.625rem", lineHeight: 1.3 }}>
+                <h3 style={{ fontSize: "1.05rem", fontWeight: 800, color: "#F0F0F5", marginBottom: "0.625rem", lineHeight: 1.3 }}>
                   {s.title}
                 </h3>
-                <p style={{ fontSize: "0.84rem", color: "#64748B", lineHeight: 1.75, marginBottom: "1.25rem" }}>
+                <p style={{ fontSize: "0.84rem", color: "#A0A0B8", lineHeight: 1.75, marginBottom: "1.25rem" }}>
                   {s.desc}
                 </p>
 
-                {/* Learn more link */}
                 <div style={{
                   display: "flex", alignItems: "center", gap: "0.4rem",
                   fontSize: "0.78rem", fontWeight: 700,
-                  color: isHov ? acc.color : "#94A3B8",
+                  color: isHov ? acc.color : "#505068",
                   transition: "color 0.25s",
                 }}>
                   Learn more
@@ -168,20 +155,19 @@ export default function Services() {
           transition={{ delay: 0.7 }}
           className="text-center mt-14"
         >
-          <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(201,162,39,0.3), transparent)", marginBottom: "2.5rem" }} />
-          <p style={{ fontSize: "0.875rem", color: "#64748B", marginBottom: "1.25rem" }}>
+          <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(255,107,0,0.3), transparent)", marginBottom: "2.5rem" }} />
+          <p style={{ fontSize: "0.875rem", color: "#A0A0B8", marginBottom: "1.25rem" }}>
             Need something custom? Let&apos;s discuss your exact requirements.
           </p>
           <motion.button
-            whileHover={{ scale: 1.04, boxShadow: "0 8px 40px rgba(201,162,39,0.3)" }}
+            whileHover={{ scale: 1.04, boxShadow: "0 8px 48px rgba(255,107,0,0.5)" }}
             whileTap={{ scale: 0.97 }}
             onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
-            className="inline-flex items-center gap-2 font-bold text-sm rounded-2xl"
+            className="inline-flex items-center gap-2 font-black text-black text-sm rounded-2xl"
             style={{
-              padding: "0.875rem 2.25rem",
-              background: "linear-gradient(135deg, #C9A227, #92740D)",
-              color: "#fff",
-              boxShadow: "0 4px 20px rgba(201,162,39,0.3)",
+              padding: "0.9rem 2.25rem",
+              background: "linear-gradient(135deg, #FF6B00, #FF8C00)",
+              boxShadow: "0 4px 24px rgba(255,107,0,0.4)",
               border: "none", cursor: "none",
             }}
           >

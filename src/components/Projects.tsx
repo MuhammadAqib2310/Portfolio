@@ -1,192 +1,169 @@
 "use client";
-import { motion, useInView, AnimatePresence } from "framer-motion";
+import { motion, useInView, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
 import { projects } from "@/lib/utils";
 
 const cats = ["All", "AI", "SaaS", "AI Agent"];
 
-const catIcons: Record<string, string> = {
-  All: "✦", AI: "🧠", SaaS: "🚀", "AI Agent": "🤖",
-};
-
-/* Per-project professional accent palette */
+/* Cinematic accent palette — orange/blue theme */
 const projectAccents = [
-  { from: "#1E3A5F", to: "#2563EB", light: "rgba(30,58,95,0.08)",  tag: "#EEF2FF", tagText: "#1E3A5F"  },
-  { from: "#C9A227", to: "#92740D", light: "rgba(201,162,39,0.08)", tag: "#FFFBEB", tagText: "#92740D"  },
-  { from: "#059669", to: "#047857", light: "rgba(5,150,105,0.08)",  tag: "#ECFDF5", tagText: "#047857"  },
-  { from: "#7C3AED", to: "#6D28D9", light: "rgba(124,58,237,0.08)", tag: "#F5F3FF", tagText: "#6D28D9"  },
-  { from: "#DC2626", to: "#B91C1C", light: "rgba(220,38,38,0.08)",  tag: "#FEF2F2", tagText: "#B91C1C"  },
-  { from: "#0891B2", to: "#0E7490", light: "rgba(8,145,178,0.08)",  tag: "#ECFEFF", tagText: "#0E7490"  },
-  { from: "#D97706", to: "#B45309", light: "rgba(217,119,6,0.08)",  tag: "#FFFBEB", tagText: "#B45309"  },
-  { from: "#1E3A5F", to: "#1D4ED8", light: "rgba(30,58,95,0.08)",  tag: "#EEF2FF", tagText: "#1E4ED8"  },
+  { from: "#FF6B00", to: "#FF8C00", border: "rgba(255,107,0,0.25)", bg: "rgba(255,107,0,0.06)", tag: "rgba(255,107,0,0.12)", tagText: "#FF8C00" },
+  { from: "#00D4FF", to: "#0EA5E9", border: "rgba(0,212,255,0.2)",  bg: "rgba(0,212,255,0.04)",  tag: "rgba(0,212,255,0.1)",  tagText: "#00D4FF" },
+  { from: "#FF8C00", to: "#FFB347", border: "rgba(255,140,0,0.25)", bg: "rgba(255,140,0,0.06)", tag: "rgba(255,140,0,0.12)", tagText: "#FFB347" },
+  { from: "#00D4FF", to: "#00B4FF", border: "rgba(0,212,255,0.2)",  bg: "rgba(0,212,255,0.04)",  tag: "rgba(0,212,255,0.1)",  tagText: "#00D4FF" },
+  { from: "#FF6B00", to: "#FF4500", border: "rgba(255,107,0,0.25)", bg: "rgba(255,69,0,0.06)",   tag: "rgba(255,107,0,0.12)", tagText: "#FF6B00" },
+  { from: "#00D4FF", to: "#00BFFF", border: "rgba(0,212,255,0.2)",  bg: "rgba(0,212,255,0.04)",  tag: "rgba(0,212,255,0.1)",  tagText: "#00BFFF" },
+  { from: "#FF8C00", to: "#FF6B00", border: "rgba(255,140,0,0.25)", bg: "rgba(255,107,0,0.06)", tag: "rgba(255,140,0,0.12)", tagText: "#FF8C00" },
+  { from: "#00D4FF", to: "#0EA5E9", border: "rgba(0,212,255,0.2)",  bg: "rgba(0,212,255,0.04)",  tag: "rgba(0,212,255,0.1)",  tagText: "#00D4FF" },
 ];
 
-const emojis = ["🌤️","📊","🔐","🤖","📞","💼","🎙️","🚀"];
+const projectEmojis = ["⛅","📊","🔐","🤖","📈","💼","⚖️","🌱"];
 
-/* ── Single project card ── */
 function ProjectCard({ p, i, idx }: { p: typeof projects[0]; i: number; idx: number }) {
-  const [hovered, setHovered] = useState(false);
+  const [hov, setHov] = useState(false);
   const acc = projectAccents[idx % projectAccents.length];
 
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, y: 40 }}
+      initial={{ opacity: 0, y: 50 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.94 }}
-      transition={{ duration: 0.45, delay: i * 0.07 }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      exit={{ opacity: 0, scale: 0.93 }}
+      transition={{ duration: 0.5, delay: i * 0.08 }}
+      onMouseEnter={() => setHov(true)}
+      onMouseLeave={() => setHov(false)}
       style={{
         borderRadius: "1.5rem",
         overflow: "hidden",
-        background: "#FFFFFF",
-        border: hovered ? `1px solid ${acc.from}40` : "1px solid rgba(30,58,95,0.09)",
-        boxShadow: hovered
-          ? `0 20px 60px ${acc.light.replace("0.08", "0.18")}, 0 4px 16px rgba(30,58,95,0.08)`
-          : "0 2px 16px rgba(30,58,95,0.06)",
-        transform: hovered ? "translateY(-6px)" : "translateY(0)",
-        transition: "all 0.4s cubic-bezier(0.22,1,0.36,1)",
+        background: hov ? "rgba(18,18,30,0.95)" : "rgba(15,15,26,0.8)",
+        border: hov ? acc.border : "1px solid rgba(255,255,255,0.06)",
+        boxShadow: hov
+          ? `0 24px 60px rgba(0,0,0,0.6), 0 0 0 1px ${acc.from}20, 0 0 60px ${acc.from}10`
+          : "0 4px 24px rgba(0,0,0,0.4)",
+        transform: hov ? "translateY(-8px) scale(1.01)" : "translateY(0) scale(1)",
+        transition: "all 0.45s cubic-bezier(0.22,1,0.36,1)",
         cursor: "default",
         position: "relative",
+        backdropFilter: "blur(16px)",
       }}
     >
-      {/* Top accent line */}
+      {/* Top glow line */}
       <div style={{
-        position: "absolute", top: 0, left: 0, right: 0, height: "3px", zIndex: 5,
-        background: `linear-gradient(90deg, ${acc.from}, ${acc.to})`,
-        opacity: hovered ? 1 : 0.6,
+        position: "absolute", top: 0, left: 0, right: 0, height: "2px",
+        background: `linear-gradient(90deg, transparent 5%, ${acc.from} 50%, transparent 95%)`,
+        opacity: hov ? 1 : 0.4,
         transition: "opacity 0.4s",
+        zIndex: 5,
       }} />
 
-      {/* ── Thumbnail ── */}
+      {/* Thumbnail */}
       <div style={{
         position: "relative", overflow: "hidden",
-        height: "clamp(160px, 18vw, 210px)",
-        background: `linear-gradient(135deg, ${acc.light} 0%, rgba(255,255,255,0) 100%)`,
+        height: "clamp(160px, 18vw, 200px)",
+        background: `linear-gradient(135deg, ${acc.bg} 0%, rgba(5,5,8,0.5) 100%)`,
       }}>
-        {/* Subtle grid */}
+        {/* Grid pattern */}
         <div style={{
           position: "absolute", inset: 0,
           backgroundImage: `linear-gradient(${acc.from}10 1px, transparent 1px), linear-gradient(90deg, ${acc.from}10 1px, transparent 1px)`,
-          backgroundSize: "28px 28px",
-          opacity: hovered ? 1 : 0.5,
-          transition: "opacity 0.4s",
+          backgroundSize: "24px 24px",
+          opacity: hov ? 1 : 0.5, transition: "opacity 0.4s",
         }} />
 
         {/* Radial glow */}
         <div style={{
           position: "absolute", inset: 0,
-          background: `radial-gradient(circle at 50% 60%, ${acc.from}18, transparent 65%)`,
-          opacity: hovered ? 1 : 0.5,
-          transition: "opacity 0.4s",
+          background: `radial-gradient(ellipse at 50% 70%, ${acc.from}20, transparent 65%)`,
+          opacity: hov ? 1 : 0.4, transition: "opacity 0.4s",
         }} />
 
-        {/* Emoji icon */}
+        {/* Emoji */}
         <div style={{
           position: "absolute", inset: 0,
           display: "flex", alignItems: "center", justifyContent: "center",
-          fontSize: "clamp(2.8rem, 5vw, 3.5rem)",
+          fontSize: "clamp(2.8rem, 5vw, 3.8rem)",
           transition: "transform 0.4s cubic-bezier(0.22,1,0.36,1)",
-          transform: hovered ? "scale(1.12) translateY(-4px)" : "scale(1)",
-          filter: hovered ? `drop-shadow(0 4px 16px ${acc.from}60)` : "none",
+          transform: hov ? "scale(1.15) translateY(-4px)" : "scale(1)",
+          filter: hov ? `drop-shadow(0 0 20px ${acc.from}80)` : "none",
         }}>
-          {emojis[idx % emojis.length]}
+          {projectEmojis[idx % projectEmojis.length]}
         </div>
 
         {/* Category pill */}
         <div style={{
           position: "absolute", top: 12, left: 12,
           padding: "0.25rem 0.75rem", borderRadius: "999px",
-          background: acc.tag,
-          border: `1px solid ${acc.from}25`,
-          color: acc.tagText,
-          fontSize: "0.65rem", fontWeight: 700, letterSpacing: "0.08em",
+          background: acc.tag, border: `1px solid ${acc.from}30`,
+          color: acc.tagText, fontSize: "0.63rem", fontWeight: 700, letterSpacing: "0.08em",
           backdropFilter: "blur(8px)",
         }}>
           {p.category}
         </div>
 
-        {/* Number badge */}
+        {/* Number */}
         <div style={{
           position: "absolute", top: 12, right: 12,
           width: 30, height: 30, borderRadius: "50%",
-          background: "rgba(255,255,255,0.9)",
-          border: `1px solid ${acc.from}20`,
+          background: "rgba(5,5,8,0.9)", border: `1px solid ${acc.from}30`,
           display: "flex", alignItems: "center", justifyContent: "center",
-          fontSize: "0.62rem", fontWeight: 800, color: acc.from,
-          boxShadow: "0 2px 8px rgba(30,58,95,0.1)",
+          fontSize: "0.6rem", fontWeight: 800, color: acc.tagText,
         }}>
           {String(idx + 1).padStart(2, "0")}
         </div>
       </div>
 
-      {/* ── Body ── */}
+      {/* Body */}
       <div style={{ padding: "1.375rem 1.5rem 1.5rem" }}>
-
-        {/* Title */}
-        <h3 style={{
-          fontSize: "clamp(1rem, 2vw, 1.1rem)", fontWeight: 800,
-          color: "#0F172A", marginBottom: "0.45rem", lineHeight: 1.3,
-        }}>
+        <h3 style={{ fontSize: "clamp(1rem, 2vw, 1.08rem)", fontWeight: 800, color: "#F0F0F5", marginBottom: "0.4rem", lineHeight: 1.3 }}>
           {p.title}
         </h3>
-
-        {/* Description */}
         <p style={{
-          fontSize: "0.82rem", color: "#64748B",
-          lineHeight: 1.7, marginBottom: "1.1rem",
-          display: "-webkit-box", WebkitLineClamp: 2,
-          WebkitBoxOrient: "vertical", overflow: "hidden",
+          fontSize: "0.82rem", color: "#A0A0B8", lineHeight: 1.7, marginBottom: "1.1rem",
+          display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden",
         }}>
           {p.description}
         </p>
 
-        {/* Metrics row */}
+        {/* Metrics */}
         <div style={{
-          display: "flex", gap: "0", marginBottom: "1.1rem",
-          borderRadius: "0.875rem", overflow: "hidden",
-          border: `1px solid ${acc.from}18`,
-          background: `linear-gradient(135deg, ${acc.light}, rgba(255,255,255,0.5))`,
+          display: "flex", marginBottom: "1.1rem",
+          borderRadius: "0.75rem", overflow: "hidden",
+          border: `1px solid ${acc.from}15`,
+          background: `linear-gradient(135deg, ${acc.bg}, rgba(5,5,8,0.4))`,
         }}>
           {Object.entries(p.metrics).map(([k, v], mi) => (
             <div key={k} style={{
               flex: 1, padding: "0.6rem 0.75rem", textAlign: "center",
-              borderRight: mi < Object.entries(p.metrics).length - 1 ? `1px solid ${acc.from}15` : "none",
+              borderRight: mi < Object.entries(p.metrics).length - 1 ? `1px solid ${acc.from}10` : "none",
             }}>
+              <div style={{ fontSize: "0.82rem", fontWeight: 900, color: acc.tagText, lineHeight: 1.2 }}>
+                {v as string}
+              </div>
               <div style={{
-                fontSize: "0.88rem", fontWeight: 900,
-                background: `linear-gradient(135deg, ${acc.from}, ${acc.to})`,
-                WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent",
-                lineHeight: 1.2,
-              }}>{v as string}</div>
-              <div style={{
-                fontSize: "0.58rem", color: "#94A3B8",
-                textTransform: "capitalize", fontWeight: 600,
-                letterSpacing: "0.05em", marginTop: "0.15rem",
-              }}>{k}</div>
+                fontSize: "0.56rem", color: "#505068", textTransform: "capitalize",
+                fontWeight: 600, letterSpacing: "0.05em", marginTop: "0.15rem",
+              }}>
+                {k}
+              </div>
             </div>
           ))}
         </div>
 
         {/* Tech tags */}
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "0.35rem", marginBottom: "1.25rem" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "0.3rem", marginBottom: "1.25rem" }}>
           {p.tech.map(t => (
             <span key={t} style={{
-              fontSize: "0.65rem", fontWeight: 700,
-              padding: "0.2rem 0.55rem", borderRadius: "0.4rem",
-              background: acc.tag,
-              border: `1px solid ${acc.from}20`,
-              color: acc.tagText,
-              letterSpacing: "0.03em",
+              fontSize: "0.62rem", fontWeight: 700,
+              padding: "0.2rem 0.55rem", borderRadius: "0.35rem",
+              background: acc.tag, border: `1px solid ${acc.from}20`, color: acc.tagText,
             }}>
               {t}
             </span>
           ))}
         </div>
 
-        {/* Action buttons */}
-        <div style={{ display: "flex", gap: "0.625rem" }}>
+        {/* Buttons */}
+        <div style={{ display: "flex", gap: "0.5rem" }}>
           <motion.a
             href={p.demo}
             target="_blank"
@@ -195,18 +172,17 @@ function ProjectCard({ p, i, idx }: { p: typeof projects[0]; i: number; idx: num
             whileTap={{ scale: 0.97 }}
             style={{
               flex: 1, textAlign: "center",
-              padding: "0.65rem 1rem",
-              borderRadius: "0.75rem",
+              padding: "0.65rem 1rem", borderRadius: "0.75rem",
               background: `linear-gradient(135deg, ${acc.from}, ${acc.to})`,
-              color: "#fff", fontWeight: 700, fontSize: "0.78rem",
-              textDecoration: "none",
+              color: acc.from === "#FF6B00" ? "#000" : "#000",
+              fontWeight: 700, fontSize: "0.75rem", textDecoration: "none",
               display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem",
-              boxShadow: hovered ? `0 4px 16px ${acc.from}35` : `0 2px 8px ${acc.from}20`,
+              boxShadow: hov ? `0 4px 20px ${acc.from}40` : `0 2px 10px ${acc.from}20`,
               transition: "box-shadow 0.3s",
             }}
           >
             Live Demo
-            <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
+            <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
               <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4.5M9.5 2.5V7.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           </motion.a>
@@ -215,16 +191,14 @@ function ProjectCard({ p, i, idx }: { p: typeof projects[0]; i: number; idx: num
             href={p.github}
             target="_blank"
             rel="noopener noreferrer"
-            whileHover={{ scale: 1.03, background: acc.tag, borderColor: `${acc.from}35`, color: acc.from }}
+            whileHover={{ scale: 1.03, borderColor: `${acc.from}40`, color: acc.tagText }}
             whileTap={{ scale: 0.97 }}
             style={{
-              padding: "0.65rem 1rem",
-              borderRadius: "0.75rem",
-              background: "rgba(30,58,95,0.04)",
-              border: "1px solid rgba(30,58,95,0.1)",
-              color: "#475569", fontWeight: 700, fontSize: "0.78rem",
-              textDecoration: "none",
-              display: "flex", alignItems: "center", gap: "0.3rem",
+              padding: "0.65rem 1rem", borderRadius: "0.75rem",
+              background: "rgba(255,255,255,0.03)",
+              border: "1px solid rgba(255,255,255,0.08)",
+              color: "#A0A0B8", fontWeight: 700, fontSize: "0.75rem",
+              textDecoration: "none", display: "flex", alignItems: "center", gap: "0.3rem",
               transition: "all 0.25s",
             }}
           >
@@ -239,7 +213,230 @@ function ProjectCard({ p, i, idx }: { p: typeof projects[0]; i: number; idx: num
   );
 }
 
-/* ── Main Section ── */
+/* ═══ Cinematic 3D Project Showcase (reference video style) ═══ */
+function CinematicShowcase() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y1 = useTransform(scrollYProgress, [0, 1], [60, -60]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [-40, 40]);
+  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
+
+  const featured = projects.slice(0, 4);
+
+  return (
+    <div ref={ref} style={{ position: "relative", padding: "5rem 0 3rem", overflow: "hidden" }}>
+      {/* Section label */}
+      <div className="text-center mb-12">
+        <div className="inline-flex items-center gap-2 mb-4"
+          style={{
+            padding: "0.35rem 1.1rem", borderRadius: "999px",
+            background: "rgba(0,212,255,0.08)", border: "1px solid rgba(0,212,255,0.2)",
+            fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.18em",
+            textTransform: "uppercase", color: "#00D4FF",
+          }}>
+          <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#00D4FF",
+            display: "inline-block", animation: "pulse-glow 2s ease-in-out infinite" }} />
+          3D Showcase
+        </div>
+        <h3 style={{ fontSize: "clamp(1.6rem, 4vw, 2.5rem)", color: "#F0F0F5", lineHeight: 1.2 }}>
+          Featured <span className="g-text-blue">Work</span>
+        </h3>
+      </div>
+
+      {/* Cinematic screen panels — inspired by reference video */}
+      <motion.div style={{ opacity }} className="relative">
+        {/* Floor perspective grid */}
+        <div style={{
+          position: "absolute", bottom: 0, left: "50%",
+          width: "150%", height: "60%",
+          backgroundImage: `
+            linear-gradient(rgba(255,107,0,0.08) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,107,0,0.08) 1px, transparent 1px)`,
+          backgroundSize: "60px 60px",
+          transformOrigin: "bottom center",
+          transform: "translateX(-50%) perspective(400px) rotateX(60deg)",
+          pointerEvents: "none",
+        }} />
+
+        {/* Orange ground glow */}
+        <div style={{
+          position: "absolute", bottom: "-20px", left: "50%", transform: "translateX(-50%)",
+          width: "80%", height: "200px",
+          background: "radial-gradient(ellipse, rgba(255,107,0,0.12) 0%, transparent 70%)",
+          filter: "blur(40px)", pointerEvents: "none",
+        }} />
+
+        {/* 4 floating screen panels */}
+        <div className="relative mx-auto" style={{ maxWidth: 1100 }}>
+
+          {/* Left screen - elevated */}
+          <motion.div
+            style={{ y: y1 }}
+            className="absolute hidden lg:block"
+            initial={{ opacity: 0, x: -60 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.1 }}
+          >
+            <div style={{
+              width: 240, left: 0, top: 20, position: "absolute",
+              transform: "perspective(600px) rotateY(18deg) rotateX(5deg)",
+              borderRadius: "1.25rem", overflow: "hidden",
+              border: "1px solid rgba(255,107,0,0.3)",
+              boxShadow: "0 24px 80px rgba(0,0,0,0.6), 0 0 40px rgba(255,107,0,0.12)",
+              background: "rgba(15,15,26,0.95)",
+            }}>
+              {/* Screen header bar */}
+              <div style={{ height: 32, background: "rgba(255,107,0,0.1)", borderBottom: "1px solid rgba(255,107,0,0.2)",
+                display: "flex", alignItems: "center", gap: 6, padding: "0 12px" }}>
+                {["#FF6B00","#FF8C00","rgba(255,255,255,0.2)"].map((c,i) => (
+                  <div key={i} style={{ width: 8, height: 8, borderRadius: "50%", background: c }} />
+                ))}
+                <span style={{ fontSize: "0.6rem", color: "#505068", marginLeft: 8, fontFamily: "monospace" }}>
+                  {featured[0]?.title}
+                </span>
+              </div>
+              <div style={{ padding: "1.5rem 1.25rem", textAlign: "center" }}>
+                <div style={{ fontSize: "3rem", marginBottom: "0.75rem" }}>{projectEmojis[0]}</div>
+                <div style={{ fontSize: "0.78rem", fontWeight: 700, color: "#F0F0F5", marginBottom: "0.3rem" }}>
+                  {featured[0]?.title}
+                </div>
+                <div style={{ fontSize: "0.65rem", color: "#505068", marginBottom: "0.75rem" }}>
+                  {featured[0]?.category}
+                </div>
+                <div style={{
+                  fontSize: "0.65rem", padding: "0.3rem 0.75rem", borderRadius: "999px",
+                  background: "rgba(255,107,0,0.1)", border: "1px solid rgba(255,107,0,0.25)",
+                  color: "#FF8C00", display: "inline-block",
+                }}>
+                  Live ✓
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Right screen */}
+          <motion.div
+            style={{ y: y2 }}
+            className="absolute hidden lg:block"
+            initial={{ opacity: 0, x: 60 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          >
+            <div style={{
+              width: 240, right: 0, top: 40, position: "absolute",
+              transform: "perspective(600px) rotateY(-18deg) rotateX(5deg)",
+              borderRadius: "1.25rem", overflow: "hidden",
+              border: "1px solid rgba(0,212,255,0.3)",
+              boxShadow: "0 24px 80px rgba(0,0,0,0.6), 0 0 40px rgba(0,212,255,0.1)",
+              background: "rgba(15,15,26,0.95)",
+            }}>
+              <div style={{ height: 32, background: "rgba(0,212,255,0.08)", borderBottom: "1px solid rgba(0,212,255,0.15)",
+                display: "flex", alignItems: "center", gap: 6, padding: "0 12px" }}>
+                {["#00D4FF","rgba(0,212,255,0.4)","rgba(255,255,255,0.1)"].map((c,i) => (
+                  <div key={i} style={{ width: 8, height: 8, borderRadius: "50%", background: c }} />
+                ))}
+                <span style={{ fontSize: "0.6rem", color: "#505068", marginLeft: 8, fontFamily: "monospace" }}>
+                  {featured[2]?.title}
+                </span>
+              </div>
+              <div style={{ padding: "1.5rem 1.25rem", textAlign: "center" }}>
+                <div style={{ fontSize: "3rem", marginBottom: "0.75rem" }}>{projectEmojis[2]}</div>
+                <div style={{ fontSize: "0.78rem", fontWeight: 700, color: "#F0F0F5", marginBottom: "0.3rem" }}>
+                  {featured[2]?.title}
+                </div>
+                <div style={{ fontSize: "0.65rem", color: "#505068", marginBottom: "0.75rem" }}>
+                  {featured[2]?.category}
+                </div>
+                <div style={{
+                  fontSize: "0.65rem", padding: "0.3rem 0.75rem", borderRadius: "999px",
+                  background: "rgba(0,212,255,0.08)", border: "1px solid rgba(0,212,255,0.2)",
+                  color: "#00D4FF", display: "inline-block",
+                }}>
+                  Live ✓
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Center main screen */}
+          <div className="mx-auto px-4 lg:px-48">
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.9 }}
+              style={{
+                borderRadius: "1.5rem", overflow: "hidden",
+                border: "1px solid rgba(255,107,0,0.25)",
+                boxShadow: "0 32px 100px rgba(0,0,0,0.7), 0 0 80px rgba(255,107,0,0.12)",
+                background: "rgba(15,15,26,0.95)",
+              }}
+            >
+              {/* Screen chrome */}
+              <div style={{
+                height: 40, background: "rgba(255,107,0,0.08)",
+                borderBottom: "1px solid rgba(255,107,0,0.15)",
+                display: "flex", alignItems: "center", justifyContent: "space-between",
+                padding: "0 1.25rem",
+              }}>
+                <div style={{ display: "flex", gap: 6 }}>
+                  {["#FF6B00","#FF8C00","rgba(255,255,255,0.15)"].map((c,i) => (
+                    <div key={i} style={{ width: 10, height: 10, borderRadius: "50%", background: c }} />
+                  ))}
+                </div>
+                <div style={{
+                  fontSize: "0.65rem", color: "#505068", fontFamily: "monospace",
+                  padding: "0.2rem 0.75rem", borderRadius: "999px",
+                  background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)",
+                }}>
+                  portfolio.aqib.dev/projects
+                </div>
+                <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                  <div style={{ width: 6, height: 6, borderRadius: "50%", background: "#FF6B00",
+                    animation: "pulse-glow 2s infinite" }} />
+                  <span style={{ fontSize: "0.6rem", color: "#FF8C00" }}>LIVE</span>
+                </div>
+              </div>
+
+              {/* Screen content */}
+              <div style={{ padding: "2rem", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
+                {featured.map((proj, pi) => (
+                  <div key={proj.id} style={{
+                    padding: "1.25rem",
+                    borderRadius: "1rem",
+                    background: pi % 2 === 0 ? "rgba(255,107,0,0.05)" : "rgba(0,212,255,0.04)",
+                    border: `1px solid ${pi % 2 === 0 ? "rgba(255,107,0,0.12)" : "rgba(0,212,255,0.1)"}`,
+                    display: "flex", flexDirection: "column", gap: "0.5rem",
+                  }}>
+                    <div style={{ fontSize: "1.75rem" }}>{projectEmojis[pi]}</div>
+                    <div style={{ fontSize: "0.78rem", fontWeight: 800, color: "#F0F0F5" }}>{proj.title}</div>
+                    <div style={{ fontSize: "0.65rem", color: "#505068", lineHeight: 1.5 }}>
+                      {proj.description.slice(0, 60)}...
+                    </div>
+                    <div style={{ display: "flex", gap: "0.3rem", flexWrap: "wrap", marginTop: "0.25rem" }}>
+                      {proj.tech.slice(0, 2).map(t => (
+                        <span key={t} style={{
+                          fontSize: "0.55rem", padding: "0.15rem 0.4rem", borderRadius: "0.3rem",
+                          background: pi % 2 === 0 ? "rgba(255,107,0,0.1)" : "rgba(0,212,255,0.08)",
+                          color: pi % 2 === 0 ? "#FF8C00" : "#00D4FF",
+                          fontWeight: 700,
+                        }}>{t}</span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
+/* ═══ Main Projects Section ═══ */
 export default function Projects() {
   const ref    = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
@@ -252,26 +449,20 @@ export default function Projects() {
       id="projects"
       ref={ref}
       className="section-pad relative overflow-hidden"
-      style={{ background: "linear-gradient(180deg, #F4F3EE 0%, #FAFAF7 100%)" }}
+      style={{ background: "linear-gradient(180deg, #050508 0%, #080810 100%)" }}
     >
-      {/* BG glows */}
+      {/* BG */}
+      <div className="absolute inset-0 cinema-grid opacity-20 pointer-events-none" />
       <div className="absolute pointer-events-none rounded-full"
-        style={{ width: 700, height: 700, top: "-20%", left: "50%", transform: "translateX(-50%)",
-          background: "radial-gradient(circle, rgba(201,162,39,0.07), transparent 65%)", filter: "blur(100px)" }} />
+        style={{ width: 800, height: 600, top: "-15%", left: "50%", transform: "translateX(-50%)",
+          background: "radial-gradient(circle, rgba(255,107,0,0.08), transparent 60%)", filter: "blur(120px)" }} />
       <div className="absolute pointer-events-none rounded-full"
         style={{ width: 500, height: 400, bottom: "-10%", right: "5%",
-          background: "radial-gradient(ellipse, rgba(30,58,95,0.06), transparent 70%)", filter: "blur(80px)" }} />
-
-      {/* Subtle dot grid */}
-      <div className="absolute inset-0 pointer-events-none"
-        style={{ backgroundImage: "radial-gradient(rgba(30,58,95,0.06) 1px, transparent 1px)",
-          backgroundSize: "40px 40px",
-          maskImage: "radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 80%)",
-          WebkitMaskImage: "radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 80%)" }} />
+          background: "radial-gradient(ellipse, rgba(0,212,255,0.06), transparent 70%)", filter: "blur(80px)" }} />
 
       <div className="wrap">
 
-        {/* ── Heading ── */}
+        {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -281,26 +472,32 @@ export default function Projects() {
           <div style={{
             display: "inline-flex", alignItems: "center", gap: "0.5rem",
             padding: "0.35rem 1.1rem", borderRadius: "999px", marginBottom: "1rem",
-            background: "rgba(201,162,39,0.1)", border: "1px solid rgba(201,162,39,0.25)",
+            background: "rgba(255,107,0,0.08)", border: "1px solid rgba(255,107,0,0.25)",
             fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.18em",
-            color: "#92740D", textTransform: "uppercase",
+            color: "#FF8C00", textTransform: "uppercase",
           }}>
-            <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#C9A227",
-              boxShadow: "0 0 8px #C9A227", display: "inline-block",
+            <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#FF6B00",
+              boxShadow: "0 0 8px #FF6B00", display: "inline-block",
               animation: "pulse-glow 2s ease-in-out infinite" }} />
             Portfolio
           </div>
 
-          <h2 style={{ fontSize: "clamp(2.2rem, 5vw, 3.25rem)", color: "#0F172A", marginBottom: "1rem", lineHeight: 1.15 }}>
-            Featured{" "}
+          <h2 style={{ fontSize: "clamp(2.2rem, 5vw, 3.25rem)", lineHeight: 1.15, marginBottom: "1rem" }}>
+            <span style={{ color: "#F0F0F5" }}>Featured </span>
             <span className="g-text">Projects</span>
           </h2>
-          <p style={{ fontSize: "0.95rem", color: "#64748B", maxWidth: 480, margin: "0 auto", lineHeight: 1.8 }}>
+          <p style={{ fontSize: "0.95rem", color: "#A0A0B8", maxWidth: 480, margin: "0 auto", lineHeight: 1.8 }}>
             Real-world AI and web solutions delivering measurable business impact
           </p>
         </motion.div>
 
-        {/* ── Filter tabs ── */}
+        {/* Cinematic 3D Showcase */}
+        <CinematicShowcase />
+
+        {/* Divider */}
+        <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(255,107,0,0.3), transparent)", margin: "2rem 0 3rem" }} />
+
+        {/* Filter tabs */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -317,31 +514,23 @@ export default function Projects() {
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
                 style={{
-                  padding: "0.55rem 1.25rem",
-                  borderRadius: "999px",
+                  padding: "0.55rem 1.25rem", borderRadius: "999px",
                   fontSize: "0.8rem", fontWeight: 700,
                   display: "flex", alignItems: "center", gap: "0.4rem",
-                  background: isActive
-                    ? "linear-gradient(135deg, #1E3A5F, #2563EB)"
-                    : "#FFFFFF",
-                  color: isActive ? "#fff" : "#475569",
-                  border: isActive ? "none" : "1px solid rgba(30,58,95,0.1)",
-                  boxShadow: isActive
-                    ? "0 4px 20px rgba(30,58,95,0.25)"
-                    : "0 1px 6px rgba(30,58,95,0.06)",
+                  background: isActive ? "linear-gradient(135deg, #FF6B00, #FF8C00)" : "rgba(15,15,26,0.8)",
+                  color: isActive ? "#000" : "#A0A0B8",
+                  border: isActive ? "none" : "1px solid rgba(255,255,255,0.08)",
+                  boxShadow: isActive ? "0 4px 20px rgba(255,107,0,0.35)" : "none",
                   transition: "all 0.25s cubic-bezier(0.22,1,0.36,1)",
                   cursor: "none",
                 }}
               >
-                <span>{catIcons[c]}</span>
                 {c}
                 <span style={{
-                  padding: "0.05rem 0.45rem",
-                  borderRadius: "999px",
-                  fontSize: "0.62rem",
-                  fontWeight: 800,
-                  background: isActive ? "rgba(255,255,255,0.2)" : "rgba(30,58,95,0.07)",
-                  color: isActive ? "#fff" : "#64748B",
+                  padding: "0.05rem 0.45rem", borderRadius: "999px",
+                  fontSize: "0.62rem", fontWeight: 800,
+                  background: isActive ? "rgba(0,0,0,0.2)" : "rgba(255,255,255,0.06)",
+                  color: isActive ? "#000" : "#505068",
                 }}>
                   {count}
                 </span>
@@ -350,7 +539,7 @@ export default function Projects() {
           })}
         </motion.div>
 
-        {/* ── Grid ── */}
+        {/* Grid */}
         <motion.div layout className="grid sm:grid-cols-2 gap-5 sm:gap-6">
           <AnimatePresence mode="popLayout">
             {list.map((p, i) => {
@@ -360,28 +549,26 @@ export default function Projects() {
           </AnimatePresence>
         </motion.div>
 
-        {/* ── Bottom CTA ── */}
+        {/* Bottom CTA */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.8 }}
           style={{ textAlign: "center", marginTop: "4rem" }}
         >
-          {/* Divider */}
-          <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(201,162,39,0.3), transparent)", marginBottom: "2.5rem" }} />
-
-          <p style={{ fontSize: "0.875rem", color: "#64748B", marginBottom: "1.25rem" }}>
+          <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(255,107,0,0.3), transparent)", marginBottom: "2.5rem" }} />
+          <p style={{ fontSize: "0.875rem", color: "#A0A0B8", marginBottom: "1.25rem" }}>
             Want to see more work or discuss a custom project?
           </p>
           <motion.button
-            whileHover={{ scale: 1.04, boxShadow: "0 8px 40px rgba(30,58,95,0.3)" }}
+            whileHover={{ scale: 1.04, boxShadow: "0 8px 48px rgba(255,107,0,0.5)" }}
             whileTap={{ scale: 0.97 }}
             onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
-            className="font-bold text-white text-sm rounded-2xl inline-flex items-center gap-2"
+            className="font-black text-black text-sm rounded-2xl inline-flex items-center gap-2"
             style={{
               padding: "0.9rem 2.5rem",
-              background: "linear-gradient(135deg, #1E3A5F, #2563EB)",
-              boxShadow: "0 4px 24px rgba(30,58,95,0.25)",
+              background: "linear-gradient(135deg, #FF6B00, #FF8C00)",
+              boxShadow: "0 4px 28px rgba(255,107,0,0.4)",
               border: "none", cursor: "none",
             }}
           >

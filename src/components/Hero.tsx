@@ -8,20 +8,32 @@ import CountUp from "@/components/CountUp";
 import TextScramble from "@/components/TextScramble";
 
 const ParticleField = dynamic(() => import("@/components/ParticleField"), { ssr: false });
-const NeuralNetwork = dynamic(() => import("@/components/NeuralNetwork"), { ssr: false });
 const TerminalHero  = dynamic(() => import("@/components/TerminalHero"),  { ssr: false });
 
-const roles = ["Full Stack Engineer", "AI Automation Engineer", "SaaS Developer", "AI Agent Builder"];
+const roles = [
+  "AI Automation Engineer",
+  "Full Stack Developer",
+  "AI Agent Builder",
+  "SaaS Developer",
+];
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const stagger = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.1, delayChildren: 0.3 } },
+  show: { transition: { staggerChildren: 0.11, delayChildren: 0.3 } },
 };
 const item = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 32 },
   show:   { opacity: 1, y: 0, transition: { duration: 0.75, ease } },
 };
+
+/* Floating tech badge data */
+const techBadges = [
+  { label: "OpenAI", emoji: "🧠", delay: 0 },
+  { label: "React",  emoji: "⚛️", delay: 0.3 },
+  { label: "Python", emoji: "🐍", delay: 0.6 },
+  { label: "Next.js",emoji: "▲",  delay: 0.9 },
+];
 
 export default function Hero({ onTerminalChange }: { onTerminalChange?: (v: boolean) => void }) {
   const roleRef     = useRef<HTMLSpanElement>(null);
@@ -29,19 +41,16 @@ export default function Hero({ onTerminalChange }: { onTerminalChange?: (v: bool
   const charRef     = useRef(0);
   const deletingRef = useRef(false);
   const [imgError,  setImgError]  = useState(false);
-
-  /* ── mode: "terminal" first, then "visual" after exit ── */
-  const [mode,     setMode]     = useState<"terminal" | "visual">("terminal");
-  const [revealed, setRevealed] = useState(false);
+  const [mode,      setMode]      = useState<"terminal" | "visual">("terminal");
+  const [revealed,  setRevealed]  = useState(false);
 
   const handleExitTerminal = () => {
     setMode("visual");
     onTerminalChange?.(false);
-    /* slight delay so AnimatePresence exit can run before reveal */
     setTimeout(() => setRevealed(true), 120);
   };
 
-  /* ── typewriter (only runs in visual mode) ── */
+  /* Typewriter */
   useEffect(() => {
     if (mode !== "visual") return;
     const type = () => {
@@ -52,7 +61,7 @@ export default function Hero({ onTerminalChange }: { onTerminalChange?: (v: bool
         el.textContent = word.slice(0, ++charRef.current);
         if (charRef.current === word.length) {
           deletingRef.current = true;
-          setTimeout(type, 2200);
+          setTimeout(type, 2000);
           return;
         }
       } else {
@@ -62,84 +71,107 @@ export default function Hero({ onTerminalChange }: { onTerminalChange?: (v: bool
           indexRef.current = (indexRef.current + 1) % roles.length;
         }
       }
-      setTimeout(type, deletingRef.current ? 50 : 90);
+      setTimeout(type, deletingRef.current ? 48 : 85);
     };
-    const t = setTimeout(type, 600);
+    const t = setTimeout(type, 500);
     return () => clearTimeout(t);
   }, [mode]);
 
   return (
     <>
-      {/* ══════════════════════ TERMINAL MODE ══════════════════════ */}
+      {/* Terminal Mode */}
       <AnimatePresence>
         {mode === "terminal" && (
           <TerminalHero key="terminal" onExit={handleExitTerminal} />
         )}
       </AnimatePresence>
 
-      {/* ══════════════════════ VISUAL MODE ═══════════════════════ */}
+      {/* Visual Mode */}
       <AnimatePresence mode="wait">
         {mode === "visual" && (
           <motion.section
             key="visual-hero"
             id="hero"
-            initial={{ opacity: 0, scale: 0.97, filter: "blur(16px)" }}
+            initial={{ opacity: 0, scale: 0.98, filter: "blur(16px)" }}
             animate={{
               opacity:  revealed ? 1 : 0,
-              scale:    revealed ? 1 : 0.97,
+              scale:    revealed ? 1 : 0.98,
               filter:   revealed ? "blur(0px)" : "blur(16px)",
             }}
             transition={{ duration: 1.1, ease }}
             className="relative min-h-screen flex items-center overflow-hidden"
-            style={{ background: "linear-gradient(135deg, #FAFAF7 0%, #F4F3EE 50%, #FAFAF7 100%)" }}
+            style={{ background: "#050508" }}
           >
-            {/* Subtle gold/blue glows */}
+            {/* ── Deep space background ── */}
             <div className="absolute inset-0 pointer-events-none overflow-hidden">
-              <div className="absolute rounded-full anim-aurora"
-                style={{ width: "min(900px,120vw)", height: "min(900px,120vw)", top: "-30%", left: "-20%",
-                  background: "radial-gradient(circle, rgba(201,162,39,0.1) 0%, transparent 65%)", filter: "blur(80px)" }} />
-              <div className="absolute rounded-full"
-                style={{ width: "min(700px,90vw)", height: "min(700px,90vw)", bottom: "-20%", right: "-15%",
-                  background: "radial-gradient(circle, rgba(30,58,95,0.08) 0%, transparent 65%)", filter: "blur(80px)",
-                  animation: "aurora 22s ease-in-out infinite reverse" }} />
-              <div className="absolute rounded-full"
-                style={{ width: "min(400px,50vw)", height: "min(400px,50vw)", top: "30%", left: "45%",
-                  background: "radial-gradient(circle, rgba(201,162,39,0.07) 0%, transparent 65%)", filter: "blur(60px)",
-                  animation: "aurora 14s ease-in-out infinite" }} />
+              {/* Cinema grid */}
+              <div className="absolute inset-0 cinema-grid opacity-30" />
+
+              {/* Orange fire orb — left */}
+              <div className="absolute rounded-full anim-aurora pointer-events-none"
+                style={{
+                  width: "min(900px,120vw)", height: "min(900px,120vw)",
+                  top: "-30%", left: "-25%",
+                  background: "radial-gradient(circle, rgba(255,107,0,0.18) 0%, rgba(255,60,0,0.08) 40%, transparent 65%)",
+                  filter: "blur(80px)",
+                }}
+              />
+              {/* Blue neon orb — right */}
+              <div className="absolute rounded-full pointer-events-none"
+                style={{
+                  width: "min(700px,90vw)", height: "min(700px,90vw)",
+                  bottom: "-20%", right: "-15%",
+                  background: "radial-gradient(circle, rgba(0,212,255,0.14) 0%, transparent 60%)",
+                  filter: "blur(80px)",
+                  animation: "aurora 22s ease-in-out infinite reverse",
+                }}
+              />
+              {/* Center subtle glow */}
+              <div className="absolute rounded-full pointer-events-none"
+                style={{
+                  width: "min(500px,60vw)", height: "min(500px,60vw)",
+                  top: "30%", left: "40%",
+                  background: "radial-gradient(circle, rgba(255,107,0,0.07) 0%, transparent 65%)",
+                  filter: "blur(60px)",
+                  animation: "aurora 16s ease-in-out infinite",
+                }}
+              />
+              {/* Scan line */}
+              <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{ zIndex: 1 }}>
+                <div style={{
+                  position: "absolute", left: 0, right: 0, height: "1px",
+                  background: "linear-gradient(90deg, transparent 10%, rgba(255,107,0,0.2) 50%, transparent 90%)",
+                  animation: "scan-line 8s linear infinite",
+                  opacity: 0.6,
+                }} />
+              </div>
             </div>
 
-            {/* Dot grid */}
-            <div className="absolute inset-0 pointer-events-none"
-              style={{ backgroundImage: "radial-gradient(rgba(30,58,95,0.08) 1px, transparent 1px)",
-                backgroundSize: "48px 48px", opacity: 0.6,
-                maskImage: "radial-gradient(ellipse 85% 75% at 50% 50%, black 20%, transparent 80%)",
-                WebkitMaskImage: "radial-gradient(ellipse 85% 75% at 50% 50%, black 20%, transparent 80%)", zIndex: 0 }} />
-
-            <NeuralNetwork />
             <ParticleField />
 
-            {/* ── Back to Terminal button (top-right corner) ── */}
+            {/* Back to Terminal */}
             <motion.button
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.2 }}
-              onClick={() => { setRevealed(false); setTimeout(() => { setMode("terminal"); onTerminalChange?.(true); }, 300); }}
+              transition={{ delay: 1.4 }}
+              onClick={() => {
+                setRevealed(false);
+                setTimeout(() => { setMode("terminal"); onTerminalChange?.(true); }, 300);
+              }}
               className="absolute top-24 right-6 z-50 flex items-center gap-2 text-xs font-bold transition-all duration-200"
               style={{
                 padding: "0.4rem 1rem", borderRadius: "999px",
-                background: "rgba(10,15,26,0.08)",
-                border: "1px solid rgba(10,15,26,0.15)",
-                color: "#475569",
+                background: "rgba(255,107,0,0.08)",
+                border: "1px solid rgba(255,107,0,0.2)",
+                color: "#FF6B00",
                 fontFamily: "'Courier New', monospace",
                 letterSpacing: "0.05em",
               }}
               onMouseEnter={e => {
-                (e.currentTarget as HTMLButtonElement).style.background = "rgba(10,15,26,0.12)";
-                (e.currentTarget as HTMLButtonElement).style.color = "#1E3A5F";
+                (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,107,0,0.15)";
               }}
               onMouseLeave={e => {
-                (e.currentTarget as HTMLButtonElement).style.background = "rgba(10,15,26,0.08)";
-                (e.currentTarget as HTMLButtonElement).style.color = "#475569";
+                (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,107,0,0.08)";
               }}
             >
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
@@ -149,64 +181,119 @@ export default function Hero({ onTerminalChange }: { onTerminalChange?: (v: bool
               &gt;_ Terminal
             </motion.button>
 
-            {/* Content */}
-            <div className="wrap relative z-10" style={{ paddingTop: "6rem", paddingBottom: "4rem" }}>
-              <div className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-10">
+            {/* ── Main content ── */}
+            <div className="wrap relative z-10" style={{ paddingTop: "7rem", paddingBottom: "5rem" }}>
+              <div className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-16">
 
-                {/* Left */}
-                <motion.div variants={stagger} initial="hidden" animate={revealed ? "show" : "hidden"}
-                  className="flex-1 w-full text-center lg:text-left" style={{ maxWidth: 620 }}>
-
-                  {/* Badge */}
+                {/* Left side */}
+                <motion.div
+                  variants={stagger}
+                  initial="hidden"
+                  animate={revealed ? "show" : "hidden"}
+                  className="flex-1 w-full text-center lg:text-left"
+                  style={{ maxWidth: 640 }}
+                >
+                  {/* Availability badge */}
                   <motion.div variants={item}>
                     <div className="inline-flex items-center gap-2.5 mb-8 font-semibold"
-                      style={{ padding: "0.45rem 1rem", borderRadius: "999px", fontSize: "0.78rem",
-                        background: "rgba(201,162,39,0.1)", border: "1px solid rgba(201,162,39,0.3)",
-                        color: "#92740D", letterSpacing: "0.02em" }}>
-                      <span className="w-2 h-2 rounded-full flex-shrink-0"
-                        style={{ background: "#059669", boxShadow: "0 0 8px #059669", animation: "pulse-glow 2s ease-in-out infinite" }} />
+                      style={{
+                        padding: "0.45rem 1.1rem", borderRadius: "999px", fontSize: "0.78rem",
+                        background: "rgba(255,107,0,0.08)",
+                        border: "1px solid rgba(255,107,0,0.25)",
+                        color: "#FF8C00", letterSpacing: "0.02em",
+                      }}>
+                      <span className="w-2 h-2 rounded-full flex-shrink-0 anim-pulse-orange"
+                        style={{ background: "#FF6B00" }} />
                       Available for Projects
                     </div>
                   </motion.div>
 
-                  {/* Headline */}
-                  <motion.h1 variants={item}
-                    style={{ fontSize: "clamp(2.5rem, 6vw, 4.75rem)", lineHeight: 1.05, marginBottom: "1.25rem" }}>
-                    <span style={{ color: "#0F172A" }}>Building the</span><br />
-                    <TextScramble text="Future with AI" className="g-text" trigger={revealed} delay={400} speed={30} /><br />
-                    <span style={{ color: "#0F172A" }}>&amp; </span>
-                    <TextScramble text="Web Tech" className="g-text-2" trigger={revealed} delay={700} speed={30} />
+                  {/* Main heading */}
+                  <motion.h1
+                    variants={item}
+                    style={{
+                      fontSize: "clamp(2.6rem, 6vw, 5rem)",
+                      lineHeight: 1.05,
+                      marginBottom: "1.5rem",
+                      color: "#F0F0F5",
+                    }}
+                  >
+                    Building{" "}
+                    <TextScramble
+                      text="Intelligent"
+                      className="g-text"
+                      trigger={revealed}
+                      delay={400}
+                      speed={28}
+                    />
+                    <br />
+                    <span>Digital </span>
+                    <TextScramble
+                      text="Experiences"
+                      className="g-text-blue"
+                      trigger={revealed}
+                      delay={700}
+                      speed={28}
+                    />
                   </motion.h1>
 
-                  {/* Typewriter */}
-                  <motion.div variants={item}
+                  {/* Typewriter role */}
+                  <motion.div
+                    variants={item}
                     className="flex items-center justify-center lg:justify-start gap-1 mb-6"
-                    style={{ fontSize: "clamp(1rem, 2.5vw, 1.35rem)", color: "#475569", minHeight: "2.2rem", fontWeight: 500 }}>
+                    style={{
+                      fontSize: "clamp(1rem, 2.5vw, 1.3rem)",
+                      color: "#A0A0B8",
+                      minHeight: "2.2rem",
+                      fontWeight: 500,
+                    }}
+                  >
                     <span>I&apos;m a&nbsp;</span>
                     <span ref={roleRef} className="g-text font-bold" />
-                    <span className="anim-pulse-glow" style={{ color: "#C9A227", fontSize: "1.1em", marginLeft: "1px" }}>|</span>
+                    <span
+                      style={{
+                        color: "#FF6B00", fontSize: "1.1em", marginLeft: "1px",
+                        animation: "blink 1s ease-in-out infinite",
+                      }}
+                    >|</span>
                   </motion.div>
 
                   {/* Description */}
-                  <motion.p variants={item}
-                    style={{ fontSize: "0.95rem", color: "#475569", lineHeight: 1.8, marginBottom: "2.5rem", maxWidth: "500px" }}
-                    className="mx-auto lg:mx-0">
-                    Specializing in AI Agents, SaaS Platforms, Workflow Automation, and Modern Web Applications.
-                    Turning complex ideas into elegant, scalable solutions that generate real revenue.
+                  <motion.p
+                    variants={item}
+                    style={{
+                      fontSize: "0.95rem",
+                      color: "#A0A0B8",
+                      lineHeight: 1.8,
+                      marginBottom: "2.5rem",
+                      maxWidth: "520px",
+                    }}
+                    className="mx-auto lg:mx-0"
+                  >
+                    Specializing in AI Agents, SaaS Platforms, Workflow Automation,
+                    and Modern Web Applications. Turning complex ideas into elegant,
+                    scalable solutions that generate real revenue.
                   </motion.p>
 
                   {/* Stats */}
-                  <motion.div variants={item} className="flex justify-center lg:justify-start gap-10 mb-10">
+                  <motion.div
+                    variants={item}
+                    className="flex justify-center lg:justify-start gap-10 mb-10"
+                  >
                     {[
                       { end: 20,  suffix: "+", label: "Projects Done" },
                       { end: 3,   suffix: "+", label: "Years Exp." },
-                      { end: 100, suffix: "%", label: "Satisfaction" },
+                      { end: 100, suffix: "%", label: "Client Satisfaction" },
                     ].map(({ end, suffix, label }) => (
                       <div key={label} className="text-center lg:text-left">
-                        <div className="font-extrabold g-text" style={{ fontSize: "clamp(1.5rem, 4vw, 2.1rem)", lineHeight: 1 }}>
+                        <div className="font-extrabold g-text"
+                          style={{ fontSize: "clamp(1.6rem, 4vw, 2.2rem)", lineHeight: 1 }}>
                           <CountUp end={end} suffix={suffix} duration={2000} />
                         </div>
-                        <div style={{ fontSize: "0.7rem", color: "#94A3B8", marginTop: "0.35rem", fontWeight: 600, letterSpacing: "0.05em" }}>
+                        <div style={{
+                          fontSize: "0.68rem", color: "#505068",
+                          marginTop: "0.4rem", fontWeight: 600, letterSpacing: "0.06em",
+                        }}>
                           {label}
                         </div>
                       </div>
@@ -214,113 +301,232 @@ export default function Hero({ onTerminalChange }: { onTerminalChange?: (v: bool
                   </motion.div>
 
                   {/* CTAs */}
-                  <motion.div variants={item} className="flex flex-col sm:flex-row flex-wrap justify-center lg:justify-start gap-3">
+                  <motion.div
+                    variants={item}
+                    className="flex flex-col sm:flex-row flex-wrap justify-center lg:justify-start gap-3"
+                  >
                     <MagneticButton
                       onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
-                      className="font-bold text-white text-sm rounded-2xl w-full sm:w-auto justify-center"
-                      style={{ padding: "0.85rem 2rem",
-                        background: "linear-gradient(135deg, #1E3A5F, #2563EB)",
-                        boxShadow: "0 4px 28px rgba(30,58,95,0.3)" }}>
-                      View Projects →
+                      className="font-black text-black text-sm rounded-2xl w-full sm:w-auto justify-center"
+                      style={{
+                        padding: "0.9rem 2.2rem",
+                        background: "linear-gradient(135deg, #FF6B00, #FF8C00)",
+                        boxShadow: "0 4px 32px rgba(255,107,0,0.4)",
+                      }}
+                    >
+                      Explore My Work →
                     </MagneticButton>
                     <MagneticButton
                       onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
                       className="font-bold text-sm rounded-2xl w-full sm:w-auto justify-center"
-                      style={{ padding: "0.85rem 2rem",
-                        background: "rgba(30,58,95,0.06)", border: "1px solid rgba(30,58,95,0.15)", color: "#1E3A5F" }}>
-                      Let&apos;s Talk
+                      style={{
+                        padding: "0.9rem 2.2rem",
+                        background: "rgba(255,107,0,0.06)",
+                        border: "1px solid rgba(255,107,0,0.3)",
+                        color: "#FF6B00",
+                      }}
+                    >
+                      Let&apos;s Work Together
                     </MagneticButton>
-                    <MagneticButton href="/resume.pdf" download
+                    <MagneticButton
+                      href="/resume.pdf"
+                      download
                       className="font-bold text-sm rounded-2xl flex items-center gap-2 w-full sm:w-auto justify-center"
-                      style={{ padding: "0.85rem 2rem",
-                        border: "1px solid rgba(201,162,39,0.4)", color: "#92740D",
-                        background: "rgba(201,162,39,0.08)" }}>
+                      style={{
+                        padding: "0.9rem 2.2rem",
+                        border: "1px solid rgba(0,212,255,0.3)",
+                        color: "#00D4FF",
+                        background: "rgba(0,212,255,0.05)",
+                      }}
+                    >
                       ↓ Resume
                     </MagneticButton>
                   </motion.div>
                 </motion.div>
 
-                {/* Right: Photo */}
+                {/* Right: Photo + floating elements */}
                 <motion.div
                   initial={{ opacity: 0, scale: 0.8, y: 20 }}
                   animate={revealed ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.8, y: 20 }}
-                  transition={{ duration: 1, delay: 0.4, ease }}
+                  transition={{ duration: 1, delay: 0.5, ease }}
                   className="flex-shrink-0 relative flex justify-center"
-                  style={{ padding: "0 20px", marginTop: "2rem", marginBottom: "2rem" }}>
+                  style={{ padding: "0 24px", marginTop: "2rem" }}
+                >
+                  {/* Orange glow behind photo */}
+                  <div className="absolute inset-0 pointer-events-none"
+                    style={{
+                      background: "radial-gradient(circle, rgba(255,107,0,0.25) 0%, rgba(0,212,255,0.08) 45%, transparent 70%)",
+                      filter: "blur(50px)",
+                      transform: "scale(1.6)",
+                    }}
+                  />
 
-                  {/* Glow */}
-                  <div className="absolute inset-0 pointer-events-none rounded-full"
-                    style={{ background: "radial-gradient(circle, rgba(201,162,39,0.2) 0%, rgba(30,58,95,0.08) 45%, transparent 70%)",
-                      filter: "blur(50px)", transform: "scale(1.5)" }} />
-
-                  {/* Spinning ring */}
+                  {/* Outer spinning ring — orange */}
                   <div className="absolute anim-spin-slow pointer-events-none"
-                    style={{ inset: "-12px", borderRadius: "50%",
-                      background: "conic-gradient(from 0deg, #C9A227 0%, #1E3A5F 33%, #E8D5A3 66%, transparent 80%, #C9A227 100%)",
-                      WebkitMask: "radial-gradient(farthest-side, transparent calc(100% - 3px), black calc(100% - 3px))",
-                      mask: "radial-gradient(farthest-side, transparent calc(100% - 3px), black calc(100% - 3px))" }} />
+                    style={{
+                      inset: "-20px", borderRadius: "50%",
+                      background: "conic-gradient(from 0deg, #FF6B00 0%, transparent 30%, #00D4FF 60%, transparent 85%, #FF6B00 100%)",
+                      WebkitMask: "radial-gradient(farthest-side, transparent calc(100% - 2px), black calc(100% - 2px))",
+                      mask: "radial-gradient(farthest-side, transparent calc(100% - 2px), black calc(100% - 2px))",
+                    }}
+                  />
 
-                  {/* Static ring */}
-                  <div className="absolute pointer-events-none"
-                    style={{ inset: "-6px", borderRadius: "50%", border: "1px solid rgba(201,162,39,0.25)" }} />
+                  {/* Inner counter-spinning ring — blue */}
+                  <div className="absolute anim-spin-reverse pointer-events-none"
+                    style={{
+                      inset: "-6px", borderRadius: "50%",
+                      background: "conic-gradient(from 0deg, #00D4FF 0%, transparent 40%, #FF6B00 70%, transparent 90%, #00D4FF 100%)",
+                      WebkitMask: "radial-gradient(farthest-side, transparent calc(100% - 1.5px), black calc(100% - 1.5px))",
+                      mask: "radial-gradient(farthest-side, transparent calc(100% - 1.5px), black calc(100% - 1.5px))",
+                      opacity: 0.5,
+                    }}
+                  />
 
                   {/* Photo */}
                   <div className="relative rounded-full overflow-hidden"
-                    style={{ width: "clamp(160px, 55vw, 280px)", height: "clamp(160px, 55vw, 280px)",
-                      border: "3px solid rgba(201,162,39,0.35)",
-                      boxShadow: "0 0 0 1px rgba(30,58,95,0.1), inset 0 0 40px rgba(201,162,39,0.05)" }}>
+                    style={{
+                      width: "clamp(170px, 55vw, 290px)",
+                      height: "clamp(170px, 55vw, 290px)",
+                      border: "2px solid rgba(255,107,0,0.3)",
+                      boxShadow: "0 0 0 1px rgba(0,212,255,0.1), 0 0 60px rgba(255,107,0,0.15), inset 0 0 40px rgba(255,107,0,0.05)",
+                    }}
+                  >
                     {imgError ? (
                       <div className="absolute inset-0 flex items-center justify-center font-black select-none"
-                        style={{ fontSize: "clamp(3rem,8vw,5rem)",
-                          background: "linear-gradient(135deg, rgba(201,162,39,0.15), rgba(30,58,95,0.1))", color: "#C9A227" }}>
+                        style={{
+                          fontSize: "clamp(3rem,8vw,5rem)",
+                          background: "linear-gradient(135deg, rgba(255,107,0,0.15), rgba(0,212,255,0.08))",
+                          color: "#FF6B00",
+                        }}>
                         MA
                       </div>
                     ) : (
-                      <Image src="/avatar.jpg" alt="M Aqib — Full Stack & AI Engineer"
-                        fill className="object-cover object-top" priority onError={() => setImgError(true)} />
+                      <Image
+                        src="/avatar.jpg"
+                        alt="Muhammad Aqib — AI Engineer"
+                        fill
+                        className="object-cover object-top"
+                        priority
+                        onError={() => setImgError(true)}
+                      />
                     )}
                   </div>
 
-                  {/* Badge left */}
-                  <motion.div animate={{ y: [-8, 8, -8] }} transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute whitespace-nowrap font-bold text-xs hidden sm:block"
-                    style={{ left: -4, top: "26%", padding: "0.45rem 0.7rem", borderRadius: "0.875rem",
-                      background: "rgba(201,162,39,0.12)", border: "1px solid rgba(201,162,39,0.35)",
-                      color: "#92740D", backdropFilter: "blur(16px)", zIndex: 10,
-                      boxShadow: "0 4px 20px rgba(201,162,39,0.15)" }}>
+                  {/* Floating badge — AI */}
+                  <motion.div
+                    animate={{ y: [-8, 8, -8] }}
+                    transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+                    className="absolute whitespace-nowrap font-bold text-xs hidden sm:flex items-center gap-1.5"
+                    style={{
+                      left: -8, top: "24%",
+                      padding: "0.5rem 0.875rem", borderRadius: "0.875rem",
+                      background: "rgba(255,107,0,0.1)",
+                      border: "1px solid rgba(255,107,0,0.3)",
+                      color: "#FF8C00",
+                      backdropFilter: "blur(16px)",
+                      boxShadow: "0 4px 20px rgba(255,107,0,0.2)",
+                    }}
+                  >
                     🤖 AI Specialist
                   </motion.div>
 
-                  {/* Badge right */}
-                  <motion.div animate={{ y: [8, -8, 8] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute whitespace-nowrap font-bold text-xs hidden sm:block"
-                    style={{ right: -4, bottom: "26%", padding: "0.45rem 0.7rem", borderRadius: "0.875rem",
-                      background: "rgba(30,58,95,0.08)", border: "1px solid rgba(30,58,95,0.2)",
-                      color: "#1E3A5F", backdropFilter: "blur(16px)", zIndex: 10,
-                      boxShadow: "0 4px 20px rgba(30,58,95,0.1)" }}>
+                  {/* Floating badge — Full Stack */}
+                  <motion.div
+                    animate={{ y: [8, -8, 8] }}
+                    transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                    className="absolute whitespace-nowrap font-bold text-xs hidden sm:flex items-center gap-1.5"
+                    style={{
+                      right: -8, bottom: "28%",
+                      padding: "0.5rem 0.875rem", borderRadius: "0.875rem",
+                      background: "rgba(0,212,255,0.08)",
+                      border: "1px solid rgba(0,212,255,0.25)",
+                      color: "#00D4FF",
+                      backdropFilter: "blur(16px)",
+                      boxShadow: "0 4px 20px rgba(0,212,255,0.15)",
+                    }}
+                  >
                     ⚡ Full Stack
                   </motion.div>
 
                   {/* Open to work */}
-                  <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2 }}
-                    className="absolute whitespace-nowrap font-bold text-xs"
-                    style={{ bottom: "-28px", left: "50%", transform: "translateX(-50%)",
-                      padding: "0.4rem 0.875rem", borderRadius: "999px",
-                      background: "rgba(5,150,105,0.1)", border: "1px solid rgba(5,150,105,0.3)",
-                      color: "#059669", backdropFilter: "blur(16px)", zIndex: 10 }}>
-                    ● Open to Work
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 1.5 }}
+                    className="absolute whitespace-nowrap font-bold text-xs flex items-center gap-2"
+                    style={{
+                      bottom: "-30px", left: "50%", transform: "translateX(-50%)",
+                      padding: "0.4rem 1rem", borderRadius: "999px",
+                      background: "rgba(0,255,120,0.08)",
+                      border: "1px solid rgba(0,255,120,0.25)",
+                      color: "#00FF78",
+                    }}
+                  >
+                    <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#00FF78",
+                      display: "inline-block", animation: "pulse-glow 2s ease-in-out infinite" }} />
+                    Open to Work
                   </motion.div>
+
+                  {/* Floating tech pills — orbiting */}
+                  {techBadges.map((badge, bi) => {
+                    const angles = [0, 90, 180, 270];
+                    const angle = (angles[bi] * Math.PI) / 180;
+                    const radius = 165;
+                    const x = Math.cos(angle) * radius;
+                    const y = Math.sin(angle) * radius;
+                    return (
+                      <motion.div
+                        key={badge.label}
+                        className="absolute hidden lg:flex items-center gap-1 text-xs font-bold"
+                        style={{
+                          left: `calc(50% + ${x}px)`,
+                          top: `calc(50% + ${y}px)`,
+                          transform: "translate(-50%, -50%)",
+                          padding: "0.25rem 0.6rem",
+                          borderRadius: "999px",
+                          background: "rgba(10,10,20,0.9)",
+                          border: "1px solid rgba(255,107,0,0.2)",
+                          color: "#A0A0B8",
+                          backdropFilter: "blur(12px)",
+                          pointerEvents: "none",
+                        }}
+                        animate={{ y: [0, -6, 0] }}
+                        transition={{
+                          duration: 3 + bi * 0.5,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                          delay: badge.delay,
+                        }}
+                      >
+                        <span>{badge.emoji}</span>
+                        {badge.label}
+                      </motion.div>
+                    );
+                  })}
                 </motion.div>
               </div>
             </div>
 
             {/* Scroll indicator */}
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: revealed ? 1 : 0 }} transition={{ delay: 2 }}
-              className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
-              <span style={{ fontSize: "0.65rem", letterSpacing: "0.2em", color: "#94A3B8", fontWeight: 600 }}>SCROLL</span>
-              <motion.div animate={{ y: [0, 10, 0] }} transition={{ duration: 1.6, repeat: Infinity }}
-                style={{ width: "1px", height: "36px",
-                  background: "linear-gradient(to bottom, #C9A227, transparent)", borderRadius: "1px" }} />
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: revealed ? 1 : 0 }}
+              transition={{ delay: 2.5 }}
+              className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+            >
+              <span style={{ fontSize: "0.6rem", letterSpacing: "0.22em", color: "#505068", fontWeight: 600 }}>
+                SCROLL
+              </span>
+              <motion.div
+                animate={{ y: [0, 10, 0] }}
+                transition={{ duration: 1.6, repeat: Infinity }}
+                style={{
+                  width: "1px", height: "36px",
+                  background: "linear-gradient(to bottom, #FF6B00, transparent)",
+                  borderRadius: "1px",
+                  boxShadow: "0 0 6px rgba(255,107,0,0.5)",
+                }}
+              />
             </motion.div>
           </motion.section>
         )}

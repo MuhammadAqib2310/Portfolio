@@ -2,78 +2,52 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 
-/* ── Tech categories with icons (SVG paths or emoji) ── */
 const categories = [
   {
     label: "Frontend",
     icon: "⚛️",
-    color: "#2563EB",
-    bg: "#EEF2FF",
-    border: "rgba(37,99,235,0.18)",
-    techs: [
-      { name: "React",      icon: "⚛️" },
-      { name: "Next.js",    icon: "▲" },
-      { name: "TypeScript", icon: "TS" },
-      { name: "Tailwind",   icon: "🎨" },
-      { name: "Framer",     icon: "✦" },
-    ],
+    color: "#FF6B00",
+    techs: ["React", "Next.js", "TypeScript", "Tailwind", "Framer Motion"],
   },
   {
     label: "Backend",
-    icon: "🟢",
-    color: "#059669",
-    bg: "#ECFDF5",
-    border: "rgba(5,150,105,0.18)",
-    techs: [
-      { name: "Node.js",  icon: "🟢" },
-      { name: "FastAPI",  icon: "⚡" },
-      { name: "Python",   icon: "🐍" },
-      { name: "GraphQL",  icon: "◈" },
-      { name: "REST API", icon: "🔗" },
-    ],
+    icon: "⚡",
+    color: "#00D4FF",
+    techs: ["Node.js", "FastAPI", "Python", "GraphQL", "REST APIs"],
   },
   {
     label: "AI / ML",
-    icon: "🤖",
-    color: "#7C3AED",
-    bg: "#F5F3FF",
-    border: "rgba(124,58,237,0.18)",
-    techs: [
-      { name: "OpenAI",     icon: "🧠" },
-      { name: "LangChain",  icon: "🔗" },
-      { name: "LlamaIndex", icon: "🦙" },
-      { name: "ElevenLabs", icon: "🎙️" },
-      { name: "Whisper",    icon: "🎤" },
-    ],
+    icon: "🧠",
+    color: "#FF6B00",
+    techs: ["OpenAI GPT-4", "LangChain", "Claude API", "Gemini", "LlamaIndex"],
   },
   {
     label: "Database",
     icon: "🗄️",
-    color: "#1E3A5F",
-    bg: "#EEF2FF",
-    border: "rgba(30,58,95,0.18)",
-    techs: [
-      { name: "PostgreSQL", icon: "🐘" },
-      { name: "MongoDB",    icon: "🍃" },
-      { name: "Redis",      icon: "🔴" },
-      { name: "Supabase",   icon: "⚡" },
-      { name: "Prisma",     icon: "◆" },
-    ],
+    color: "#00D4FF",
+    techs: ["PostgreSQL", "MongoDB", "Redis", "Supabase", "Prisma"],
   },
   {
-    label: "Cloud & DevOps",
-    icon: "☁️",
-    color: "#C9A227",
-    bg: "#FFFBEB",
-    border: "rgba(201,162,39,0.22)",
-    techs: [
-      { name: "AWS",        icon: "☁️" },
-      { name: "Docker",     icon: "🐳" },
-      { name: "Kubernetes", icon: "⎈" },
-      { name: "Vercel",     icon: "▲" },
-      { name: "GitHub CI",  icon: "⚙️" },
-    ],
+    label: "Mobile",
+    icon: "📱",
+    color: "#FF8C00",
+    techs: ["Flutter", "React Native", "Android SDK", "Expo", "Firebase"],
   },
+  {
+    label: "DevOps",
+    icon: "☁️",
+    color: "#00D4FF",
+    techs: ["AWS", "Docker", "Vercel", "GitHub CI/CD", "Kubernetes"],
+  },
+];
+
+const proficiency = [
+  { name: "React / Next.js",    pct: 92, color: "#FF6B00" },
+  { name: "Python / FastAPI",   pct: 90, color: "#00D4FF" },
+  { name: "AI Integration",     pct: 92, color: "#FF8C00" },
+  { name: "Node.js / Express",  pct: 88, color: "#00D4FF" },
+  { name: "PostgreSQL",         pct: 85, color: "#FF6B00" },
+  { name: "TypeScript",         pct: 90, color: "#00D4FF" },
 ];
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -87,34 +61,21 @@ export default function TechStack() {
       id="tech"
       ref={ref}
       className="section-pad relative overflow-hidden"
-      style={{ background: "linear-gradient(180deg, #FAFAF7 0%, #F4F3EE 100%)" }}
+      style={{ background: "linear-gradient(180deg, #080810 0%, #050508 100%)" }}
     >
-      {/* ── Background glows ── */}
-      <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 0 }}>
-        <div className="absolute rounded-full anim-aurora"
-          style={{ width: "min(700px,90vw)", height: "min(700px,90vw)",
-            top: "-25%", left: "-15%",
-            background: "radial-gradient(circle, rgba(201,162,39,0.08), transparent 65%)",
-            filter: "blur(90px)" }} />
-        <div className="absolute rounded-full"
-          style={{ width: "min(600px,80vw)", height: "min(600px,80vw)",
-            bottom: "-20%", right: "-12%",
-            background: "radial-gradient(circle, rgba(30,58,95,0.07), transparent 65%)",
-            filter: "blur(80px)",
-            animation: "aurora 22s ease-in-out infinite reverse" }} />
-        {/* dot grid */}
-        <div className="absolute inset-0"
-          style={{
-            backgroundImage: "radial-gradient(rgba(30,58,95,0.055) 1px, transparent 1px)",
-            backgroundSize: "44px 44px",
-            maskImage: "radial-gradient(ellipse 85% 80% at 50% 50%, black 20%, transparent 75%)",
-            WebkitMaskImage: "radial-gradient(ellipse 85% 80% at 50% 50%, black 20%, transparent 75%)",
-          }} />
-      </div>
+      {/* BG */}
+      <div className="absolute inset-0 cinema-grid opacity-20 pointer-events-none" />
+      <div className="absolute pointer-events-none rounded-full anim-aurora"
+        style={{ width: 700, height: 700, top: "-20%", left: "-15%",
+          background: "radial-gradient(circle, rgba(255,107,0,0.1), transparent 60%)", filter: "blur(100px)" }} />
+      <div className="absolute pointer-events-none rounded-full"
+        style={{ width: 500, height: 500, bottom: "-15%", right: "-10%",
+          background: "radial-gradient(circle, rgba(0,212,255,0.08), transparent 60%)", filter: "blur(80px)",
+          animation: "aurora 20s ease-in-out infinite reverse" }} />
 
       <div className="wrap relative" style={{ zIndex: 1 }}>
 
-        {/* ── Heading ── */}
+        {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -124,127 +85,101 @@ export default function TechStack() {
           <div className="inline-flex items-center gap-2 mb-4"
             style={{
               padding: "0.35rem 1.1rem", borderRadius: "999px",
-              background: "rgba(201,162,39,0.1)", border: "1px solid rgba(201,162,39,0.25)",
+              background: "rgba(0,212,255,0.08)", border: "1px solid rgba(0,212,255,0.2)",
               fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.18em",
-              textTransform: "uppercase", color: "#92740D",
+              textTransform: "uppercase", color: "#00D4FF",
             }}>
-            <span style={{
-              width: 6, height: 6, borderRadius: "50%", background: "#C9A227",
-              display: "inline-block", animation: "pulse-glow 2s ease-in-out infinite",
-            }} />
+            <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#00D4FF",
+              display: "inline-block", animation: "pulse-glow 2s ease-in-out infinite" }} />
             Technologies
           </div>
 
-          <h2 style={{ fontSize: "clamp(2.2rem, 5vw, 3.25rem)", color: "#0F172A", lineHeight: 1.15 }}>
-            My <span className="g-text">Tech Stack</span>
+          <h2 style={{ fontSize: "clamp(2.2rem, 5vw, 3.25rem)", lineHeight: 1.15 }}>
+            <span style={{ color: "#F0F0F5" }}>My </span>
+            <span className="g-text">Tech Stack</span>
           </h2>
           <p className="mt-4 mx-auto"
-            style={{ fontSize: "1rem", color: "#64748B", maxWidth: 480, lineHeight: 1.8 }}>
+            style={{ fontSize: "1rem", color: "#A0A0B8", maxWidth: 480, lineHeight: 1.8 }}>
             A curated set of modern tools I use to ship production-grade products
           </p>
         </motion.div>
 
-        {/* ── Category cards grid ── */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
+        {/* Category cards */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
           {categories.map((cat, ci) => (
             <motion.div
               key={cat.label}
               initial={{ opacity: 0, y: 36 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.55, delay: ci * 0.1, ease }}
+              transition={{ duration: 0.55, delay: ci * 0.09, ease }}
               className="group relative rounded-2xl overflow-hidden"
               style={{
-                background: "#FFFFFF",
-                border: `1px solid ${cat.border}`,
-                boxShadow: "0 2px 16px rgba(30,58,95,0.06)",
+                background: "rgba(15,15,26,0.8)",
+                border: `1px solid ${cat.color}18`,
+                backdropFilter: "blur(16px)",
                 transition: "all 0.35s cubic-bezier(0.22,1,0.36,1)",
               }}
               whileHover={{
                 y: -6,
-                boxShadow: `0 20px 50px ${cat.color}18, 0 4px 16px rgba(30,58,95,0.08)`,
+                borderColor: `${cat.color}40`,
+                boxShadow: `0 20px 50px ${cat.color}18`,
               }}
             >
-              {/* Top accent bar */}
-              <div style={{
-                height: "3px",
-                background: `linear-gradient(90deg, ${cat.color}, ${cat.color}44)`,
-              }} />
+              {/* Top bar */}
+              <div style={{ height: "2px", background: `linear-gradient(90deg, ${cat.color}, transparent)` }} />
 
-              {/* Subtle bg wash on hover */}
-              <div style={{
-                position: "absolute", inset: 0,
-                background: `radial-gradient(ellipse at top left, ${cat.color}07, transparent 65%)`,
-                pointerEvents: "none",
-                borderRadius: "inherit",
-                opacity: 0,
-                transition: "opacity 0.35s",
-              }}
-                className="group-hover:opacity-100"
-              />
-
-              <div style={{ padding: "1.5rem 1.5rem 1.75rem" }}>
-                {/* Category header */}
+              <div style={{ padding: "1.5rem" }}>
+                {/* Header */}
                 <div className="flex items-center gap-3 mb-5">
                   <div style={{
                     width: 44, height: 44, borderRadius: "0.875rem",
                     display: "flex", alignItems: "center", justifyContent: "center",
                     fontSize: "1.3rem",
-                    background: cat.bg,
+                    background: `${cat.color}12`,
                     border: `1px solid ${cat.color}22`,
                     flexShrink: 0,
                   }}>
                     {cat.icon}
                   </div>
                   <div>
-                    <h3 style={{
-                      fontSize: "0.9rem", fontWeight: 800,
-                      color: "#0F172A", lineHeight: 1.2,
-                    }}>
+                    <h3 style={{ fontSize: "0.9rem", fontWeight: 800, color: "#F0F0F5", lineHeight: 1.2 }}>
                       {cat.label}
                     </h3>
-                    <p style={{ fontSize: "0.65rem", color: "#94A3B8", fontWeight: 600, marginTop: "0.1rem" }}>
+                    <p style={{ fontSize: "0.63rem", color: "#505068", fontWeight: 600, marginTop: "0.1rem" }}>
                       {cat.techs.length} tools
                     </p>
                   </div>
                 </div>
 
                 {/* Tech pills */}
-                <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+                <div style={{ display: "flex", flexDirection: "column", gap: "0.45rem" }}>
                   {cat.techs.map((tech, ti) => (
                     <motion.div
-                      key={tech.name}
+                      key={tech}
                       initial={{ opacity: 0, x: -10 }}
                       animate={inView ? { opacity: 1, x: 0 } : {}}
-                      transition={{ duration: 0.4, delay: 0.3 + ci * 0.1 + ti * 0.06, ease }}
+                      transition={{ duration: 0.35, delay: 0.3 + ci * 0.08 + ti * 0.05, ease }}
                       style={{
-                        display: "flex", alignItems: "center", gap: "0.625rem",
-                        padding: "0.5rem 0.75rem",
-                        borderRadius: "0.625rem",
-                        background: `${cat.color}08`,
-                        border: `1px solid ${cat.color}14`,
+                        display: "flex", alignItems: "center", gap: "0.5rem",
+                        padding: "0.45rem 0.75rem",
+                        borderRadius: "0.5rem",
+                        background: `${cat.color}06`,
+                        border: `1px solid ${cat.color}12`,
                         transition: "all 0.2s ease",
                       }}
                       whileHover={{
-                        background: cat.bg,
-                        borderColor: `${cat.color}35`,
+                        background: `${cat.color}10`,
+                        borderColor: `${cat.color}30`,
                         x: 3,
                       }}
                     >
-                      <span style={{
-                        fontSize: "0.85rem",
-                        width: 22, textAlign: "center",
-                        flexShrink: 0,
-                        fontFamily: "monospace",
-                        fontWeight: 700,
-                        color: cat.color,
-                      }}>
-                        {tech.icon}
-                      </span>
-                      <span style={{
-                        fontSize: "0.8rem", fontWeight: 600,
-                        color: "#334155",
-                      }}>
-                        {tech.name}
+                      <div style={{
+                        width: 6, height: 6, borderRadius: "50%",
+                        background: cat.color, flexShrink: 0,
+                        boxShadow: `0 0 6px ${cat.color}80`,
+                      }} />
+                      <span style={{ fontSize: "0.78rem", fontWeight: 600, color: "#A0A0B8" }}>
+                        {tech}
                       </span>
                     </motion.div>
                   ))}
@@ -254,52 +189,40 @@ export default function TechStack() {
           ))}
         </div>
 
-        {/* ── Proficiency bar row ── */}
+        {/* Proficiency bars */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.65, ease }}
-          className="mt-14 rounded-2xl overflow-hidden"
+          className="rounded-2xl overflow-hidden"
           style={{
-            background: "#FFFFFF",
-            border: "1px solid rgba(30,58,95,0.08)",
-            boxShadow: "0 4px 24px rgba(30,58,95,0.07)",
+            background: "rgba(15,15,26,0.8)",
+            border: "1px solid rgba(255,255,255,0.05)",
+            backdropFilter: "blur(16px)",
           }}
         >
-          {/* header */}
           <div style={{
             padding: "1.25rem 1.75rem",
-            borderBottom: "1px solid rgba(30,58,95,0.07)",
-            background: "linear-gradient(135deg, rgba(201,162,39,0.04), rgba(30,58,95,0.02))",
+            borderBottom: "1px solid rgba(255,255,255,0.05)",
+            background: "linear-gradient(135deg, rgba(255,107,0,0.04), rgba(0,212,255,0.02))",
             display: "flex", alignItems: "center", gap: "0.75rem",
           }}>
-            <div style={{ width: 4, height: 28, borderRadius: 4, background: "linear-gradient(180deg, #C9A227, #1E3A5F)", flexShrink: 0 }} />
+            <div style={{
+              width: 4, height: 28, borderRadius: 4,
+              background: "linear-gradient(180deg, #FF6B00, #00D4FF)", flexShrink: 0,
+            }} />
             <div>
-              <h3 style={{ fontSize: "0.95rem", fontWeight: 800, color: "#0F172A" }}>
-                Proficiency Overview
-              </h3>
-              <p style={{ fontSize: "0.72rem", color: "#94A3B8", marginTop: "0.1rem" }}>
-                Self-assessed based on production usage
-              </p>
+              <h3 style={{ fontSize: "0.95rem", fontWeight: 800, color: "#F0F0F5" }}>Proficiency Overview</h3>
+              <p style={{ fontSize: "0.72rem", color: "#505068", marginTop: "0.1rem" }}>Self-assessed based on production usage</p>
             </div>
           </div>
 
-          {/* bars */}
           <div style={{ padding: "1.5rem 1.75rem" }}>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5">
-              {[
-                { name: "React / Next.js",    pct: 92, color: "#2563EB" },
-                { name: "Python / FastAPI",   pct: 90, color: "#C9A227" },
-                { name: "Node.js / Express",  pct: 88, color: "#059669" },
-                { name: "AI Integration",     pct: 92, color: "#7C3AED" },
-                { name: "PostgreSQL / MongoDB",pct: 85, color: "#1E3A5F" },
-                { name: "TypeScript",         pct: 90, color: "#0891B2" },
-              ].map((s, i) => (
+              {proficiency.map((s, i) => (
                 <div key={s.name}>
                   <div className="flex items-center justify-between mb-1.5">
-                    <span style={{ fontSize: "0.8rem", fontWeight: 600, color: "#334155" }}>
-                      {s.name}
-                    </span>
+                    <span style={{ fontSize: "0.8rem", fontWeight: 600, color: "#A0A0B8" }}>{s.name}</span>
                     <motion.span
                       initial={{ opacity: 0 }}
                       animate={inView ? { opacity: 1 } : {}}
@@ -309,17 +232,15 @@ export default function TechStack() {
                       {s.pct}%
                     </motion.span>
                   </div>
-                  <div style={{
-                    height: 6, borderRadius: 999, overflow: "hidden",
-                    background: `${s.color}14`,
-                  }}>
+                  <div style={{ height: 4, borderRadius: 999, overflow: "hidden", background: "rgba(255,255,255,0.05)" }}>
                     <motion.div
                       initial={{ width: 0 }}
                       animate={inView ? { width: `${s.pct}%` } : { width: 0 }}
-                      transition={{ duration: 1.2, delay: 0.55 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: 1.3, delay: 0.55 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
                       style={{
                         height: "100%", borderRadius: 999,
-                        background: `linear-gradient(90deg, ${s.color}CC, ${s.color})`,
+                        background: `linear-gradient(90deg, ${s.color}99, ${s.color})`,
+                        boxShadow: `0 0 8px ${s.color}60`,
                       }}
                     />
                   </div>
@@ -329,50 +250,39 @@ export default function TechStack() {
           </div>
         </motion.div>
 
-        {/* ── Bottom stat strip ── */}
+        {/* Bottom stats */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.85, ease }}
-          className="mt-6 grid grid-cols-3 rounded-2xl overflow-hidden"
-          style={{
-            border: "1px solid rgba(30,58,95,0.08)",
-            background: "#FFFFFF",
-            boxShadow: "0 2px 12px rgba(30,58,95,0.05)",
-          }}
+          className="mt-5 grid grid-cols-3 rounded-2xl overflow-hidden"
+          style={{ border: "1px solid rgba(255,255,255,0.05)", background: "rgba(15,15,26,0.8)" }}
         >
           {[
-            { val: "25+", label: "Technologies", color: "#1E3A5F" },
-            { val: "3+",  label: "Years Building", color: "#C9A227" },
-            { val: "20+", label: "Production Apps", color: "#059669" },
+            { val: "25+", label: "Technologies", color: "#FF6B00" },
+            { val: "3+",  label: "Years Building", color: "#00D4FF" },
+            { val: "20+", label: "Production Apps", color: "#FF8C00" },
           ].map((s, i) => (
-            <div
-              key={s.label}
-              style={{
-                padding: "1.25rem 1rem",
-                textAlign: "center",
-                borderRight: i < 2 ? "1px solid rgba(30,58,95,0.07)" : "none",
-              }}
-            >
+            <div key={s.label} style={{
+              padding: "1.25rem 1rem", textAlign: "center",
+              borderRight: i < 2 ? "1px solid rgba(255,255,255,0.05)" : "none",
+            }}>
               <div style={{
                 fontSize: "clamp(1.35rem, 3vw, 1.75rem)", fontWeight: 900,
-                background: `linear-gradient(135deg, ${s.color}, ${s.color}99)`,
-                WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent",
-                backgroundClip: "text", lineHeight: 1,
+                color: s.color, lineHeight: 1,
+                textShadow: `0 0 20px ${s.color}60`,
               }}>
                 {s.val}
               </div>
               <div style={{
-                fontSize: "0.68rem", color: "#94A3B8",
-                fontWeight: 600, letterSpacing: "0.05em",
-                marginTop: "0.35rem", textTransform: "uppercase",
+                fontSize: "0.68rem", color: "#505068", fontWeight: 600,
+                letterSpacing: "0.05em", marginTop: "0.35rem", textTransform: "uppercase",
               }}>
                 {s.label}
               </div>
             </div>
           ))}
         </motion.div>
-
       </div>
     </section>
   );

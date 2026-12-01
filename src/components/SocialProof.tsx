@@ -1,5 +1,4 @@
 "use client";
-import { motion } from "framer-motion";
 
 const clients = [
   { flag: "🇺🇸", country: "USA" },
@@ -24,25 +23,25 @@ const row = [...clients, ...clients];
 export default function SocialProof() {
   return (
     <div style={{
-      background: "rgba(30,58,95,0.03)",
-      borderTop: "1px solid rgba(201,162,39,0.15)",
-      borderBottom: "1px solid rgba(201,162,39,0.15)",
+      background: "rgba(255,107,0,0.03)",
+      borderTop: "1px solid rgba(255,107,0,0.1)",
+      borderBottom: "1px solid rgba(255,107,0,0.1)",
       padding: "1rem 0",
       overflow: "hidden",
       position: "relative",
     }}>
       <div style={{
         position: "absolute", left: 0, top: 0, bottom: 0, width: 80, zIndex: 2,
-        background: "linear-gradient(90deg, #FAFAF7, transparent)", pointerEvents: "none",
+        background: "linear-gradient(90deg, #050508, transparent)", pointerEvents: "none",
       }} />
       <div style={{
         position: "absolute", right: 0, top: 0, bottom: 0, width: 80, zIndex: 2,
-        background: "linear-gradient(-90deg, #FAFAF7, transparent)", pointerEvents: "none",
+        background: "linear-gradient(-90deg, #050508, transparent)", pointerEvents: "none",
       }} />
 
       <div style={{ display: "flex", alignItems: "center", gap: "2rem" }}>
         <div style={{ flexShrink: 0, paddingLeft: "2rem", fontSize: "0.65rem", fontWeight: 700,
-          letterSpacing: "0.2em", textTransform: "uppercase", color: "#94A3B8", whiteSpace: "nowrap" }}>
+          letterSpacing: "0.2em", textTransform: "uppercase", color: "#505068", whiteSpace: "nowrap" }}>
           Trusted by clients from
         </div>
 
@@ -51,9 +50,9 @@ export default function SocialProof() {
             {row.map((c, i) => (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: "0.4rem",
                 padding: "0.3rem 0.875rem", borderRadius: "999px",
-                background: "rgba(30,58,95,0.04)", border: "1px solid rgba(30,58,95,0.08)", whiteSpace: "nowrap" }}>
+                background: "rgba(255,107,0,0.05)", border: "1px solid rgba(255,107,0,0.12)", whiteSpace: "nowrap" }}>
                 <span style={{ fontSize: "1rem" }}>{c.flag}</span>
-                <span style={{ fontSize: "0.72rem", fontWeight: 600, color: "#475569" }}>{c.country}</span>
+                <span style={{ fontSize: "0.72rem", fontWeight: 600, color: "#A0A0B8" }}>{c.country}</span>
               </div>
             ))}
           </div>
@@ -63,9 +62,9 @@ export default function SocialProof() {
           {stats.map(s => (
             <div key={s.label} style={{ textAlign: "center" }}>
               <div style={{ fontSize: "0.85rem", fontWeight: 900,
-                background: "linear-gradient(135deg, #1E3A5F, #C9A227)",
+                background: "linear-gradient(135deg, #FF6B00, #00D4FF)",
                 WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>{s.value}</div>
-              <div style={{ fontSize: "0.58rem", color: "#94A3B8", fontWeight: 600, letterSpacing: "0.1em" }}>{s.label}</div>
+              <div style={{ fontSize: "0.58rem", color: "#505068", fontWeight: 600, letterSpacing: "0.1em" }}>{s.label}</div>
             </div>
           ))}
         </div>
