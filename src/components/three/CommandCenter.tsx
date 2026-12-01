@@ -48,7 +48,7 @@ export default function CommandCenter() {
     <group>
 
       {/* ── Floor ── */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -2, 0]} receiveShadow>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -2, 0]}>
         <circleGeometry args={[11, 64]} />
         <meshStandardMaterial
           color="#04040A"
@@ -106,7 +106,7 @@ export default function CommandCenter() {
         return (
           <group key={i} position={[x, 0, z]} rotation={[0, -angle, 0]}>
             {/* Main wall panel */}
-            <mesh position={[0, 0, 0]} receiveShadow castShadow>
+            <mesh position={[0, 0, 0]}>
               <boxGeometry args={[2.5, 6, 0.3]} />
               <meshStandardMaterial
                 color={isAccent ? "#1A0800" : "#080810"}

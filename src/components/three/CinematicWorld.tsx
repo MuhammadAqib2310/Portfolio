@@ -179,7 +179,6 @@ function SceneContent({
             penumbra={0.8}
             intensity={3}
             color="#FF8C00"
-            castShadow
           />
         </>
       )}
@@ -517,7 +516,6 @@ export default function CinematicWorld() {
       onMouseMove={handleMouseMove}
     >
       <Canvas
-        shadows
         gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}
         camera={{ fov: 65, near: 0.1, far: 100, position: [0, 2, 11] }}
         style={{ width: "100%", height: "100%" }}
@@ -525,7 +523,7 @@ export default function CinematicWorld() {
         onCreated={({ gl, scene }) => {
           gl.setClearColor("#050508");
           scene.background = new THREE.Color("#050508");
-          scene.fog = new THREE.FogExp2("#050508", 0.025);
+          scene.fog = new THREE.FogExp2("#050508", 0.018);
         }}
       >
         <Suspense fallback={null}>
