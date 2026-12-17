@@ -1,57 +1,40 @@
 "use client";
-import { useState } from "react";
 import dynamic from "next/dynamic";
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import TechStack from "@/components/TechStack";
-import Services from "@/components/Services";
-import WhyMe from "@/components/WhyMe";
-import Projects from "@/components/Projects";
-import Process from "@/components/Process";
-import Experience from "@/components/Experience";
-import Pricing from "@/components/Pricing";
-import Testimonials from "@/components/Testimonials";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import SocialProof from "@/components/SocialProof";
+import UniverseNav from "@/components/UniverseNav";
+import UniverseHero from "@/components/UniverseHero";
+import UniverseAbout from "@/components/UniverseAbout";
+import UniverseProjects from "@/components/UniverseProjects";
+import UniverseSkills from "@/components/UniverseSkills";
+import UniverseJourney from "@/components/UniverseJourney";
+import UniverseContact from "@/components/UniverseContact";
+import UniverseFooter from "@/components/UniverseFooter";
 
-const Cursor           = dynamic(() => import("@/components/Cursor"),           { ssr: false });
-const LoadingScreen    = dynamic(() => import("@/components/LoadingScreen"),    { ssr: false });
-const SmoothScroll     = dynamic(() => import("@/components/SmoothScroll"),     { ssr: false });
-const FloatingWhatsApp = dynamic(() => import("@/components/FloatingWhatsApp"), { ssr: false });
-const ScrollProgress   = dynamic(() => import("@/components/ScrollProgress"),   { ssr: false });
+const Cursor         = dynamic(() => import("@/components/Cursor"),         { ssr: false });
+const SmoothScroll   = dynamic(() => import("@/components/SmoothScroll"),   { ssr: false });
+const ScrollProgress = dynamic(() => import("@/components/ScrollProgress"), { ssr: false });
+const AIGuide        = dynamic(() => import("@/components/AIGuide"),        { ssr: false });
 
 export default function Home() {
-  const [isTerminal, setIsTerminal] = useState(false);
+  const handleEnter = () => {
+    document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
     <>
       <SmoothScroll />
-      <LoadingScreen />
       <Cursor />
-      <FloatingWhatsApp />
       <ScrollProgress />
-
-      <div style={{ visibility: isTerminal ? "hidden" : "visible", pointerEvents: isTerminal ? "none" : "auto" }}>
-        <Navbar />
-      </div>
-
+      <UniverseNav />
       <main>
-        <Hero onTerminalChange={setIsTerminal} />
-        <SocialProof />
-        <About />
-        <TechStack />
-        <Services />
-        <WhyMe />
-        <Projects />
-        <Process />
-        <Experience />
-        <Pricing />
-        <Testimonials />
-        <Contact />
+        <UniverseHero onEnter={handleEnter} />
+        <UniverseAbout />
+        <UniverseProjects />
+        <UniverseSkills />
+        <UniverseJourney />
+        <UniverseContact />
       </main>
-      <Footer />
+      <UniverseFooter />
+      <AIGuide />
     </>
   );
 }
