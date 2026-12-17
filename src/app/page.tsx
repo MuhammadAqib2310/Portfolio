@@ -14,6 +14,7 @@ const SmoothScroll   = dynamic(() => import("@/components/SmoothScroll"),   { ss
 const ScrollProgress = dynamic(() => import("@/components/ScrollProgress"), { ssr: false });
 const AIGuide        = dynamic(() => import("@/components/AIGuide"),        { ssr: false });
 const GalaxySection  = dynamic(() => import("@/components/GalaxySection"),  { ssr: false });
+const FloatingWA     = dynamic(() => import("@/components/FloatingWA"),     { ssr: false });
 
 export default function Home() {
   const handleEnter = () => {
@@ -37,6 +38,7 @@ export default function Home() {
       </main>
       <UniverseFooter />
       <AIGuide />
+      <FloatingWA />
     </>
   );
 }

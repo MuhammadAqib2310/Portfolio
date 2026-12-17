@@ -1,206 +1,158 @@
 "use client";
-import { useState, useRef } from "react";
-import { motion, useInView, AnimatePresence } from "framer-motion";
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 
-interface Skill {
-  name: string;
-  icon: string;
-  desc: string;
-}
-
-interface Category {
-  id: string;
-  label: string;
-  color: string;
-  icon: string;
-  skills: Skill[];
-}
-
-const categories: Category[] = [
+const categories = [
   {
     id: "frontend",
     label: "Frontend",
-    color: "#00C6FF",
     icon: "🎨",
-    skills: [
-      { name: "HTML5",    icon: "🌐", desc: "Semantic markup & accessibility standards" },
-      { name: "CSS3",     icon: "🎨", desc: "Animations, Grid, Flexbox, custom properties" },
-      { name: "JavaScript", icon: "⚡", desc: "ES2024+, async/await, Web APIs" },
-      { name: "React",    icon: "⚛️", desc: "Hooks, context, concurrent features" },
-      { name: "Next.js",  icon: "▲", desc: "App Router, SSR, SSG, RSC, Edge" },
-      { name: "Tailwind", icon: "💨", desc: "Utility-first CSS, design systems" },
-    ],
+    color: "#00C6FF",
+    skills: ["HTML", "CSS", "JavaScript", "React", "Next.js", "Tailwind CSS"],
   },
   {
     id: "backend",
     label: "Backend",
-    color: "#7B2FFF",
     icon: "⚙️",
-    skills: [
-      { name: "Python",   icon: "🐍", desc: "FastAPI, data processing, automation scripts" },
-      { name: "Node.js",  icon: "🟢", desc: "Express, event-driven architecture, streams" },
-      { name: "REST APIs",icon: "🔌", desc: "OpenAPI spec, JWT auth, rate limiting" },
-      { name: "PostgreSQL",icon: "🐘",desc: "Relational schemas, queries, migrations" },
-      { name: "MongoDB",  icon: "🍃", desc: "Document model, aggregation pipelines" },
-      { name: "Redis",    icon: "🔴", desc: "Caching, sessions, pub/sub queues" },
-    ],
+    color: "#7B2FFF",
+    skills: ["Python", "Node.js", "FastAPI", "REST APIs", "PostgreSQL", "MongoDB"],
   },
   {
     id: "ai",
     label: "AI & Automation",
-    color: "#00FFF0",
     icon: "🤖",
-    skills: [
-      { name: "OpenAI API",   icon: "🧠", desc: "GPT-4o, embeddings, function calling" },
-      { name: "LangChain",    icon: "🔗", desc: "Chains, agents, memory, vector stores" },
-      { name: "AI Agents",    icon: "🤖", desc: "Autonomous task execution & orchestration" },
-      { name: "LLM Integration",icon:"⚡",desc: "Claude, Gemini, fine-tuning, RAG pipelines" },
-      { name: "Workflow Auto",icon: "🔄", desc: "n8n, Make, Zapier, custom pipelines" },
-      { name: "Prompt Eng.",  icon: "✍️", desc: "Chain-of-thought, few-shot, system design" },
-    ],
+    color: "#00FFF0",
+    skills: ["OpenAI", "LangChain", "Claude API", "Gemini", "AI Agents", "Workflow Automation"],
   },
   {
     id: "mobile",
     label: "Mobile",
-    color: "#FF2D8B",
     icon: "📱",
-    skills: [
-      { name: "Flutter", icon: "💙", desc: "Cross-platform iOS & Android with Dart" },
-      { name: "Dart",    icon: "🎯", desc: "Typed language powering Flutter ecosystem" },
-    ],
+    color: "#FF2D8B",
+    skills: ["Flutter", "React Native", "Android SDK"],
   },
   {
-    id: "other",
-    label: "Other",
-    color: "#9B5FFF",
+    id: "devops",
+    label: "DevOps & Tools",
     icon: "🛠️",
-    skills: [
-      { name: "Git",      icon: "🌿", desc: "Branching strategies, rebasing, workflows" },
-      { name: "GitHub",   icon: "🐙", desc: "Actions CI/CD, PRs, code review" },
-      { name: "Docker",   icon: "🐳", desc: "Containerization, compose, deployments" },
-      { name: "Vercel",   icon: "▲",  desc: "Serverless deployments, edge functions" },
-      { name: "Supabase", icon: "⚡", desc: "BaaS — auth, realtime, storage, edge functions" },
-    ],
+    color: "#FFB347",
+    skills: ["Git", "Docker", "Vercel", "AWS", "Supabase"],
   },
 ];
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-function SkillNode({
-  skill,
-  color,
-  onClick,
-  active,
-  delay,
-  inView,
-}: {
-  skill: Skill;
-  color: string;
-  onClick: () => void;
-  active: boolean;
-  delay: number;
-  inView: boolean;
-}) {
-  const [hovered, setHovered] = useState(false);
-  const lit = hovered || active;
-
+function SkillPill({ name, color, delay, inView }: { name: string; color: string; delay: number; inView: boolean }) {
   return (
-    <motion.button
-      initial={{ opacity: 0, scale: 0.7 }}
-      animate={inView ? { opacity: 1, scale: 1 } : {}}
+    <motion.span
+      initial={{ opacity: 0, scale: 0.7, y: 10 }}
+      animate={inView ? { opacity: 1, scale: 1, y: 0 } : {}}
       transition={{ duration: 0.4, delay, ease }}
-      whileHover={{ scale: 1.08 }}
-      whileTap={{ scale: 0.94 }}
-      onClick={onClick}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      whileHover={{ scale: 1.08, y: -2 }}
       style={{
-        display: "flex",
-        flexDirection: "column",
+        display: "inline-flex",
         alignItems: "center",
-        gap: "0.45rem",
-        padding: "0.875rem 0.75rem",
-        borderRadius: "1rem",
-        border: `1px solid ${lit ? color + "50" : "rgba(255,255,255,0.06)"}`,
-        background: lit ? `${color}12` : "rgba(8,8,24,0.7)",
-        backdropFilter: "blur(12px)",
-        WebkitBackdropFilter: "blur(12px)",
-        cursor: "pointer",
-        transition: "all 0.25s cubic-bezier(0.22,1,0.36,1)",
-        boxShadow: lit ? `0 0 20px ${color}25, inset 0 0 20px ${color}08` : "none",
-        position: "relative",
-        overflow: "hidden",
-        minWidth: 80,
+        gap: "0.3rem",
+        padding: "0.35rem 0.9rem",
+        borderRadius: "999px",
+        background: `${color}12`,
+        border: `1px solid ${color}40`,
+        color: color,
+        fontSize: "0.72rem",
+        fontWeight: 700,
+        letterSpacing: "0.04em",
+        boxShadow: `0 0 12px ${color}20`,
+        cursor: "default",
+        transition: "all 0.2s",
+        userSelect: "none",
+      }}
+      onMouseEnter={e => {
+        (e.currentTarget as HTMLElement).style.background = `${color}22`;
+        (e.currentTarget as HTMLElement).style.boxShadow = `0 0 20px ${color}40`;
+        (e.currentTarget as HTMLElement).style.borderColor = `${color}70`;
+      }}
+      onMouseLeave={e => {
+        (e.currentTarget as HTMLElement).style.background = `${color}12`;
+        (e.currentTarget as HTMLElement).style.boxShadow = `0 0 12px ${color}20`;
+        (e.currentTarget as HTMLElement).style.borderColor = `${color}40`;
       }}
     >
-      {/* glow dot top */}
-      {lit && (
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            left: "50%",
-            transform: "translateX(-50%)",
-            width: 40,
-            height: 2,
-            borderRadius: "0 0 2px 2px",
-            background: color,
-            boxShadow: `0 0 8px ${color}`,
-          }}
-        />
-      )}
-      <span style={{ fontSize: "1.3rem", lineHeight: 1 }}>{skill.icon}</span>
-      <span
-        style={{
-          fontSize: "0.68rem",
-          fontWeight: 700,
-          color: lit ? color : "var(--text-secondary)",
-          letterSpacing: "0.02em",
-          textAlign: "center",
-          lineHeight: 1.3,
-          transition: "color 0.25s",
-        }}
-      >
-        {skill.name}
-      </span>
-    </motion.button>
+      {name}
+    </motion.span>
+  );
+}
+
+function CategoryCard({
+  cat,
+  index,
+  inView,
+}: {
+  cat: typeof categories[number];
+  index: number;
+  inView: boolean;
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 32 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.6, delay: index * 0.1, ease }}
+      whileHover={{ y: -4, boxShadow: `0 16px 56px ${cat.color}18` }}
+      style={{
+        borderRadius: "1.5rem",
+        background: "rgba(8,8,24,0.85)",
+        border: `1px solid ${cat.color}20`,
+        backdropFilter: "blur(20px)",
+        WebkitBackdropFilter: "blur(20px)",
+        overflow: "hidden",
+        transition: "all 0.35s cubic-bezier(0.22,1,0.36,1)",
+        position: "relative",
+      }}
+    >
+      {/* Top glow bar */}
+      <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", background: `linear-gradient(90deg, ${cat.color}, transparent)` }} />
+
+      {/* Card header */}
+      <div style={{ padding: "1.5rem 1.5rem 1.25rem", borderBottom: `1px solid ${cat.color}12`, display: "flex", alignItems: "center", gap: "0.875rem" }}>
+        <div style={{ width: 44, height: 44, borderRadius: "0.875rem", background: `${cat.color}15`, border: `1px solid ${cat.color}30`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.25rem", flexShrink: 0, boxShadow: `0 0 20px ${cat.color}25` }}>
+          {cat.icon}
+        </div>
+        <div style={{ flex: 1 }}>
+          <div style={{ fontSize: "1rem", fontWeight: 800, color: cat.color, lineHeight: 1.2 }}>{cat.label}</div>
+          <div style={{ fontSize: "0.68rem", color: "var(--text-muted)", fontWeight: 600, marginTop: "0.15rem" }}>{cat.skills.length} skills</div>
+        </div>
+        {/* Glow ring */}
+        <div className="glow-ring" style={{ width: 32, height: 32, borderRadius: "50%", border: `1px solid ${cat.color}30`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div style={{ width: 10, height: 10, borderRadius: "50%", background: cat.color, opacity: 0.6, boxShadow: `0 0 8px ${cat.color}` }} />
+        </div>
+      </div>
+
+      {/* Skills */}
+      <div style={{ padding: "1.25rem 1.5rem 1.5rem", display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+        {cat.skills.map((skill, si) => (
+          <SkillPill key={skill} name={skill} color={cat.color} delay={index * 0.08 + si * 0.05} inView={inView} />
+        ))}
+      </div>
+    </motion.div>
   );
 }
 
 export default function UniverseSkills() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
-  const [activeSkill, setActiveSkill] = useState<{ skill: Skill; color: string } | null>(null);
 
-  const handleSkill = (skill: Skill, color: string) => {
-    setActiveSkill((prev) =>
-      prev?.skill.name === skill.name ? null : { skill, color }
-    );
-  };
+  const totalSkills = categories.reduce((s, c) => s + c.skills.length, 0);
 
   return (
     <section
       id="skills"
       ref={ref}
       className="section-pad relative overflow-hidden"
-      style={{ background: "linear-gradient(180deg, var(--bg-void) 0%, var(--bg-deep) 100%)" }}
+      style={{ background: "linear-gradient(180deg, var(--bg-void) 0%, var(--bg-deep) 50%, var(--bg-void) 100%)" }}
     >
-      {/* BG */}
+      {/* BG decoration */}
       <div className="space-grid-sm" style={{ position: "absolute", inset: 0, opacity: 0.3, pointerEvents: "none" }} />
-      <div
-        style={{
-          position: "absolute",
-          top: "50%",
-          left: "50%",
-          transform: "translate(-50%,-50%)",
-          width: 700,
-          height: 700,
-          borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(123,47,255,0.06) 0%, transparent 65%)",
-          filter: "blur(80px)",
-          pointerEvents: "none",
-        }}
-      />
+      <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", width: 800, height: 800, borderRadius: "50%", background: "radial-gradient(circle, rgba(123,47,255,0.07) 0%, transparent 65%)", filter: "blur(100px)", pointerEvents: "none" }} />
+      <div style={{ position: "absolute", top: "10%", right: "-10%", width: 400, height: 400, borderRadius: "50%", background: "radial-gradient(circle, rgba(0,198,255,0.06) 0%, transparent 65%)", filter: "blur(80px)", pointerEvents: "none" }} />
 
       <div className="wrap" style={{ position: "relative", zIndex: 2 }}>
         {/* Header */}
@@ -213,201 +165,48 @@ export default function UniverseSkills() {
           <div className="sec-label">Skills</div>
           <h2 style={{ fontSize: "clamp(2rem,5vw,3rem)", lineHeight: 1.1, marginBottom: "0.75rem" }}>
             <span style={{ color: "var(--text-primary)" }}>Technology </span>
-            <span className="g-text-violet">Constellation</span>
+            <span className="g-text-violet">Arsenal</span>
           </h2>
           <p style={{ fontSize: "0.95rem", color: "var(--text-secondary)", maxWidth: 460, margin: "0 auto" }}>
-            Click any skill node to explore — no fake percentages, just real capabilities.
+            {totalSkills} skills across {categories.length} domains — no fake percentages, just real expertise.
           </p>
         </motion.div>
 
-        {/* Tooltip panel */}
-        <AnimatePresence>
-          {activeSkill && (
-            <motion.div
-              key={activeSkill.skill.name}
-              initial={{ opacity: 0, y: -12, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -8, scale: 0.95 }}
-              transition={{ duration: 0.25, ease }}
-              style={{
-                marginBottom: "2rem",
-                padding: "1rem 1.5rem",
-                borderRadius: "1rem",
-                background: `${activeSkill.color}10`,
-                border: `1px solid ${activeSkill.color}30`,
-                display: "flex",
-                alignItems: "center",
-                gap: "1rem",
-                backdropFilter: "blur(12px)",
-                WebkitBackdropFilter: "blur(12px)",
-                maxWidth: 500,
-                margin: "0 auto 2rem",
-                boxShadow: `0 4px 24px ${activeSkill.color}15`,
-              }}
-            >
-              <span style={{ fontSize: "1.75rem" }}>{activeSkill.skill.icon}</span>
-              <div>
-                <div
-                  style={{ fontSize: "0.9rem", fontWeight: 800, color: activeSkill.color, marginBottom: "0.2rem" }}
-                >
-                  {activeSkill.skill.name}
-                </div>
-                <div style={{ fontSize: "0.78rem", color: "var(--text-secondary)", lineHeight: 1.5 }}>
-                  {activeSkill.skill.desc}
-                </div>
-              </div>
-              <button
-                onClick={() => setActiveSkill(null)}
-                style={{
-                  marginLeft: "auto",
-                  background: "none",
-                  border: "none",
-                  color: "var(--text-muted)",
-                  fontSize: "0.9rem",
-                  cursor: "pointer",
-                  padding: "0.25rem",
-                  flexShrink: 0,
-                }}
-              >
-                ✕
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {/* Summary stats */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5, delay: 0.1, ease }}
+          style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", justifyContent: "center", marginBottom: "3rem" }}
+        >
+          {categories.map(cat => (
+            <div key={cat.id} style={{ display: "flex", alignItems: "center", gap: "0.4rem", padding: "0.3rem 0.9rem 0.3rem 0.5rem", borderRadius: "999px", background: `${cat.color}10`, border: `1px solid ${cat.color}25` }}>
+              <span style={{ fontSize: "0.9rem" }}>{cat.icon}</span>
+              <span style={{ fontSize: "0.68rem", fontWeight: 700, color: cat.color, letterSpacing: "0.04em" }}>{cat.label}</span>
+              <span style={{ fontSize: "0.6rem", color: "var(--text-muted)", marginLeft: "0.1rem" }}>· {cat.skills.length}</span>
+            </div>
+          ))}
+        </motion.div>
 
-        {/* Categories */}
-        <div style={{ display: "flex", flexDirection: "column", gap: "2.5rem" }}>
-          {categories.map((cat, ci) => (
-            <motion.div
-              key={cat.id}
-              initial={{ opacity: 0, x: ci % 2 === 0 ? -32 : 32 }}
-              animate={inView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.6, delay: ci * 0.1, ease }}
-            >
-              {/* Category header */}
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "0.75rem",
-                  marginBottom: "1rem",
-                  paddingBottom: "0.75rem",
-                  borderBottom: `1px solid ${cat.color}20`,
-                }}
-              >
-                <div
-                  style={{
-                    width: 36,
-                    height: 36,
-                    borderRadius: "0.6rem",
-                    background: `${cat.color}15`,
-                    border: `1px solid ${cat.color}30`,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontSize: "1rem",
-                  }}
-                >
-                  {cat.icon}
-                </div>
-                <div>
-                  <span
-                    style={{
-                      fontSize: "0.9rem",
-                      fontWeight: 800,
-                      color: cat.color,
-                    }}
-                  >
-                    {cat.label}
-                  </span>
-                  <span
-                    style={{
-                      fontSize: "0.65rem",
-                      color: "var(--text-muted)",
-                      marginLeft: "0.6rem",
-                    }}
-                  >
-                    {cat.skills.length} skills
-                  </span>
-                </div>
-                {/* Line */}
-                <div
-                  style={{
-                    flex: 1,
-                    height: 1,
-                    background: `linear-gradient(90deg, ${cat.color}30, transparent)`,
-                  }}
-                />
-              </div>
-
-              {/* Skill nodes grid */}
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: "0.75rem",
-                }}
-              >
-                {cat.skills.map((skill, si) => (
-                  <SkillNode
-                    key={skill.name}
-                    skill={skill}
-                    color={cat.color}
-                    onClick={() => handleSkill(skill, cat.color)}
-                    active={activeSkill?.skill.name === skill.name}
-                    delay={ci * 0.08 + si * 0.05}
-                    inView={inView}
-                  />
-                ))}
-              </div>
-            </motion.div>
+        {/* Category cards grid */}
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 360px), 1fr))", gap: "1.5rem" }}>
+          {categories.map((cat, i) => (
+            <CategoryCard key={cat.id} cat={cat} index={i} inView={inView} />
           ))}
         </div>
 
-        {/* Bottom summary */}
+        {/* Bottom note */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.6, ease }}
-          style={{
-            marginTop: "3rem",
-            padding: "1.5rem",
-            borderRadius: "1.25rem",
-            background: "rgba(8,8,24,0.7)",
-            border: "1px solid rgba(255,255,255,0.05)",
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "1.5rem",
-            justifyContent: "center",
-            backdropFilter: "blur(12px)",
-          }}
+          transition={{ duration: 0.6, delay: 0.7, ease }}
+          style={{ marginTop: "3rem", textAlign: "center" }}
         >
-          {categories.map((cat) => (
-            <div key={cat.id} style={{ textAlign: "center" }}>
-              <div
-                style={{
-                  fontSize: "1.4rem",
-                  fontWeight: 900,
-                  color: cat.color,
-                  textShadow: `0 0 20px ${cat.color}60`,
-                  lineHeight: 1,
-                }}
-              >
-                {cat.skills.length}
-              </div>
-              <div
-                style={{
-                  fontSize: "0.6rem",
-                  color: "var(--text-muted)",
-                  fontWeight: 600,
-                  letterSpacing: "0.08em",
-                  marginTop: "0.25rem",
-                }}
-              >
-                {cat.label.toUpperCase()}
-              </div>
-            </div>
-          ))}
+          <div style={{ display: "inline-flex", alignItems: "center", gap: "0.6rem", padding: "0.6rem 1.5rem", borderRadius: "999px", background: "rgba(0,198,255,0.05)", border: "1px solid rgba(0,198,255,0.15)", fontSize: "0.72rem", fontWeight: 700, color: "var(--text-secondary)", letterSpacing: "0.06em" }}>
+            <span style={{ color: "#00C6FF" }}>✦</span>
+            Always learning — currently exploring multimodal AI and edge deployments
+            <span style={{ color: "#00C6FF" }}>✦</span>
+          </div>
         </motion.div>
       </div>
     </section>
