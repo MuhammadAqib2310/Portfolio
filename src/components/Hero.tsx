@@ -41,8 +41,14 @@ export default function Hero({ onTerminalChange }: { onTerminalChange?: (v: bool
   const charRef     = useRef(0);
   const deletingRef = useRef(false);
   const [imgError,  setImgError]  = useState(false);
-  const [mode,      setMode]      = useState<"terminal" | "visual">("terminal");
-  const [revealed,  setRevealed]  = useState(false);
+  const [mode,      setMode]      = useState<"terminal" | "visual">("visual");
+  const [revealed,  setRevealed]  = useState(true);
+
+  // Tell parent navbar is visible from start
+  useEffect(() => {
+    onTerminalChange?.(false);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleExitTerminal = () => {
     setMode("visual");
@@ -50,7 +56,7 @@ export default function Hero({ onTerminalChange }: { onTerminalChange?: (v: bool
     setTimeout(() => setRevealed(true), 120);
   };
 
-  /* Typewriter */
+  /* Typewriter — starts immediately since visual mode is default */
   useEffect(() => {
     if (mode !== "visual") return;
     const type = () => {

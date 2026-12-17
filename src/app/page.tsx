@@ -23,7 +23,7 @@ const FloatingWhatsApp = dynamic(() => import("@/components/FloatingWhatsApp"), 
 const ScrollProgress   = dynamic(() => import("@/components/ScrollProgress"),   { ssr: false });
 
 export default function Home() {
-  const [isTerminal, setIsTerminal] = useState(true);
+  const [isTerminal, setIsTerminal] = useState(false);
 
   return (
     <>
