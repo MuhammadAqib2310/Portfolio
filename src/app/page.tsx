@@ -13,10 +13,11 @@ const Cursor         = dynamic(() => import("@/components/Cursor"),         { ss
 const SmoothScroll   = dynamic(() => import("@/components/SmoothScroll"),   { ssr: false });
 const ScrollProgress = dynamic(() => import("@/components/ScrollProgress"), { ssr: false });
 const AIGuide        = dynamic(() => import("@/components/AIGuide"),        { ssr: false });
+const GalaxySection  = dynamic(() => import("@/components/GalaxySection"),  { ssr: false });
 
 export default function Home() {
   const handleEnter = () => {
-    document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById("galaxy")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -27,6 +28,7 @@ export default function Home() {
       <UniverseNav />
       <main>
         <UniverseHero onEnter={handleEnter} />
+        <GalaxySection />
         <UniverseAbout />
         <UniverseProjects />
         <UniverseSkills />
