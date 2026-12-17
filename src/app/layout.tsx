@@ -23,75 +23,77 @@ export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
 
   title: {
-    default: "Muhammad Aqib — Full Stack & AI Automation Engineer | Pakistan",
+    default: "Muhammad Aqib — AI Automation Engineer & Full Stack Developer | Pakistan",
     template: "%s | Muhammad Aqib",
   },
   description:
-    "Muhammad Aqib is a Full Stack & AI Automation Engineer from Pakistan skilled in React, Next.js, Node.js, Python, and AI integration. Building production-ready SaaS platforms and AI-powered applications for clients worldwide.",
+    "Muhammad Aqib is an AI Automation Engineer & Full Stack Developer from Pakistan. Expert in React, Next.js, Python, FastAPI, LangChain, OpenAI, and AI Agent development. Building intelligent SaaS platforms, AI automation systems, and modern web applications for global clients.",
 
   keywords: [
     "Muhammad Aqib",
-    "Full Stack Engineer Pakistan",
-    "AI Automation Engineer",
+    "AI Automation Engineer Pakistan",
+    "Full Stack Developer Pakistan",
+    "AI Agent Developer",
+    "Next.js Developer Pakistan",
     "React Developer Pakistan",
-    "Next.js Developer",
     "Python Developer Pakistan",
+    "LangChain Developer",
+    "OpenAI Integration",
     "SaaS Developer",
-    "AI Integration",
     "FastAPI Developer",
-    "PostgreSQL Developer",
-    "Freelance Full Stack Developer",
-    "Multan developer",
+    "Freelance Full Stack Developer Pakistan",
+    "AI Engineer Pakistan",
+    "LLM Developer",
+    "Workflow Automation Developer",
     "MNS University Multan",
-    "Claude API integration",
-    "Gemini API developer",
+    "Multan Developer",
+    "Pakistan Software Engineer",
+    "Hire AI Developer",
+    "ChatGPT Integration Developer",
   ],
 
-  authors: [{ name: "Muhammad Aqib", url: BASE_URL }],
-  creator: "Muhammad Aqib",
+  authors:   [{ name: "Muhammad Aqib", url: BASE_URL }],
+  creator:   "Muhammad Aqib",
   publisher: "Muhammad Aqib",
 
-  alternates: {
-    canonical: BASE_URL,
-  },
+  alternates: { canonical: BASE_URL },
 
   openGraph: {
-    type: "website",
-    url: BASE_URL,
-    siteName: "Muhammad Aqib — AI Engineer",
-    title: "Muhammad Aqib — AI Engineer & Full Stack Developer",
+    type:     "website",
+    url:      BASE_URL,
+    siteName: "Muhammad Aqib — Digital Universe",
+    title:    "Muhammad Aqib — AI Automation Engineer & Full Stack Developer",
     description:
-      "Top-rated AI Engineer & Full Stack Developer from Pakistan. Building AI Agents, SaaS Platforms, and intelligent automation systems for global clients.",
+      "AI Automation Engineer & Full Stack Developer from Pakistan. Building AI Agents, SaaS Platforms, LLM integrations, and intelligent automation systems for global clients. Available for freelance projects worldwide.",
     images: [
       {
-        url: "/avatar.jpg",
-        width: 1200,
+        url:    "/avatar.jpg",
+        width:  1200,
         height: 630,
-        alt: "Muhammad Aqib — AI Engineer & Full Stack Developer",
+        alt:    "Muhammad Aqib — AI Engineer & Full Stack Developer",
       },
     ],
     locale: "en_US",
   },
 
   twitter: {
-    card: "summary_large_image",
-    site: "@MuhammadAqibDev",
-    creator: "@MuhammadAqibDev",
-    title: "Muhammad Aqib — AI Engineer & Full Stack Developer",
-    description:
-      "Top-rated AI Engineer from Pakistan. Building AI Agents, SaaS Platforms & automation systems.",
-    images: ["/avatar.jpg"],
+    card:        "summary_large_image",
+    site:        "@MuhammadAqibDev",
+    creator:     "@MuhammadAqibDev",
+    title:       "Muhammad Aqib — AI Automation Engineer & Full Stack Developer",
+    description: "AI Engineer from Pakistan building AI Agents, SaaS Platforms & intelligent automation systems. Available for global projects.",
+    images:      ["/avatar.jpg"],
   },
 
   robots: {
-    index: true,
+    index:  true,
     follow: true,
     googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
+      index:              true,
+      follow:             true,
+      "max-video-preview":  -1,
       "max-image-preview": "large",
-      "max-snippet": -1,
+      "max-snippet":        -1,
     },
   },
 
@@ -105,42 +107,57 @@ export const metadata: Metadata = {
 /* ── JSON-LD Structured Data ── */
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Muhammad Aqib",
-  alternateName: "M Aqib",
-  url: BASE_URL,
-  image: `${BASE_URL}/avatar.jpg`,
-  email: "aqibm8123@gmail.com",
-  telephone: "+923375013984",
-  jobTitle: "AI Engineer & Full Stack Developer",
-  description:
-    "Top-rated AI Engineer & Full Stack Developer specializing in AI Agents, SaaS Platforms, and Workflow Automation.",
+  "@type":    "Person",
+  name:        "Muhammad Aqib",
+  alternateName: ["M Aqib", "Muhammad Aqib Developer"],
+  url:         BASE_URL,
+  image:       `${BASE_URL}/avatar.jpg`,
+  email:       "aqibm8123@gmail.com",
+  telephone:   "+923375013984",
+  jobTitle:    "AI Automation Engineer & Full Stack Developer",
+  description: "AI Automation Engineer & Full Stack Developer from Pakistan specializing in AI Agents, SaaS Platforms, LLM Integration, and Workflow Automation.",
   address: {
-    "@type": "PostalAddress",
-    addressLocality: "Kot Addu",
-    addressRegion: "Punjab",
-    addressCountry: "PK",
+    "@type":          "PostalAddress",
+    addressLocality:  "Multan",
+    addressRegion:    "Punjab",
+    addressCountry:   "PK",
   },
   sameAs: [
     "https://github.com/MuhammadAqib2310",
     "https://linkedin.com/in/muhammad-aqib-715397408",
+    "https://wa.me/923375013984",
   ],
   knowsAbout: [
     "Artificial Intelligence",
     "Machine Learning",
     "LangChain",
     "OpenAI",
+    "Claude AI",
+    "Gemini AI",
     "Next.js",
     "React",
     "Python",
     "FastAPI",
     "SaaS Development",
     "Workflow Automation",
+    "AI Agents",
+    "Full Stack Development",
+    "TypeScript",
+    "PostgreSQL",
   ],
+  hasOccupation: {
+    "@type":          "Occupation",
+    name:             "AI Automation Engineer",
+    occupationLocation: {
+      "@type": "Country",
+      name:    "Pakistan",
+    },
+  },
   offers: {
-    "@type": "Offer",
-    description: "Freelance AI Engineering & Full Stack Development services",
-    availability: "https://schema.org/InStock",
+    "@type":       "Offer",
+    description:   "Freelance AI Engineering, Full Stack Development, AI Agent Building, SaaS Platform Development",
+    availability:  "https://schema.org/InStock",
+    areaServed:    "Worldwide",
   },
 };
 
@@ -149,37 +166,36 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning className={`${spaceGrotesk.variable} ${inter.variable}`}>
       <head>
         {/* Google Tag Manager */}
-        <script
-          async
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-NCZLSB3V"
-        />
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NCZLSB3V" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-            `,
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());`,
           }}
         />
-        {/* End Google Tag Manager */}
+        {/* JSON-LD */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        {/* Canonical */}
         <link rel="canonical" href={BASE_URL} />
+        {/* Theme color */}
+        <meta name="theme-color" content="#02020A" />
+        <meta name="color-scheme" content="dark" />
+        {/* Viewport */}
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+        {/* Preconnect fonts */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
       </head>
       <body>
-        {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-NCZLSB3V"
-            height="0"
-            width="0"
+            height="0" width="0"
             style={{ display: "none", visibility: "hidden" }}
           />
         </noscript>
-        {/* End Google Tag Manager (noscript) */}
         {children}
         <Analytics />
       </body>

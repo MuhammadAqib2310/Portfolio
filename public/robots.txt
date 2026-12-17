@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://muhammadaqib.vercel.app/sitemap.xml
+# Sitemap
+Sitemap: https://portfolio-two-henna-88muozl67z.vercel.app/sitemap.xml
+
+# Block Next.js internals
+Disallow: /_next/
+Disallow: /api/
